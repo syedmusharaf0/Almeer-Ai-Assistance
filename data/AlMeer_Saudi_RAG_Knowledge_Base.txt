@@ -1,0 +1,1618 @@
+[[PAGE 1]]
+ALMEER SAUDI
+ RAG Knowledge Base & Public Company Data Pack
+
+
+ Prepared for document ingestion and retrieval-augmented generation (RAG)
+
+
+
+ Knowledge coverage
+ Company profile, group background, EPC delivery models, maintenance, specialized technical services,
+ engineering and digital engineering, Oracle/IT services, QHSE claims, leadership listing, careers page snapshot,
+ contact information, selected project announcements, and the full 105-row public project register.
+
+
+
+ Primary source
+ https://www.almeer-saudi.com/
+
+ Research snapshot
+ Retrieved 03 December 2026. Information reflects public pages and one official 2023 company profile PDF available at
+ retrieval time.
+
+
+
+
+ IMPORTANT: This is a public-information corpus, not a fine-tuned model and not an approved internal operating
+ manual. Use it as a knowledge source for RAG. It does not include confidential/internal documents, technical
+ procedures, drawings, contract terms, rates, or proprietary client records.
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                  Page 1
+
+[[PAGE 2]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                          Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ How to use this pack
+ This document is designed to be parsed into chunks and embedded in a vector database. It deliberately repeats key terms
+ and keeps each service and project register entry self-contained. The project register is particularly useful for retrieval by
+ client, completion year, contract name and service category.
+
+ RAG is not the same as model training. In a RAG application, parse this PDF, split it into chunks, attach metadata, generate
+ embeddings, store the vectors, retrieve relevant chunks for a question, and ask the language model to answer only from
+ retrieved evidence. Do not use this PDF to fine-tune model weights unless you have a separate, appropriate training objective
+ and rights to the source data.
+
+
+ Contents
+ •     1. Company identity and group background
+ •     2. Vision, mission and industries served
+ •     3. EPC services and delivery models
+ •     4. Civil/mechanical, maintenance, electrical and instrumentation capabilities
+ •     5. Specialized technical services
+ •     6. Engineering studies and digital engineering
+ •     7. IT, Oracle, AI and data services
+ •     8. QHSE, leadership, careers and contact information
+ •     9. Selected project announcements
+ •     10. Public company-profile PDF summary and approvals
+ •     11. Data-quality controls, RAG metadata and glossary
+ •     12. Full public project register: 105 entries (2012-2025)
+ •     13. Source register
+
+ Document status and coverage limitations
+ Coverage is limited to material available on the official AlMeer Saudi website and its linked public company-profile PDF. The
+ public Projects page contains 105 entries. This pack summarizes the accessible content and reproduces the 105
+ project-register rows; it is not a legal, financial, safety, engineering or contractual authority. If a question requires current
+ project status, current certificate validity, a tender position, technical limits, or internal policy, retrieve an approved current
+ document or contact the company.
+
+
+ Company identity and overview
+ AlMeer Saudi Technical Services Co. (also styled AlMeer Saudi Technical Services Co. W.L.L.) describes itself as a
+ Saudi-registered company and a member/subsidiary of the AlMeer Group. The group was established in 1978. The Saudi
+ entity is listed as established in 2009 and is based in Al-Khobar, Saudi Arabia, operating across the Kingdom. The business
+ delivers engineering, procurement, construction, turnkey project, maintenance and specialized technical services to Oil &
+ Gas, refinery, petrochemical, power, water, energy and other process industries.
+
+ The company lists multidisciplinary capabilities across civil, structural, mechanical, electrical, instrumentation and control, and
+ telecommunications systems. The official website presents EPC, maintenance, specialized technical services, engineering
+ studies/digital engineering, and an IT/Oracle services offering. It is therefore useful to separate industrial operations
+ knowledge from enterprise IT/Oracle knowledge during retrieval.
+
+ The group-company page identifies AlMeer Kuwait as the parent/foundation of the group (established 1978), AlMeer India in
+ Chennai (established 2006), Integrated Petroleum Services / AlMeer Al Iraqiya in Iraq (established 2009), AlMeer Saudi
+ (established 2009), and AlMeer Gulf in Bahrain (established 2019). These dates refer to group entities, not necessarily to the
+ Saudi company's formation date.
+ Source: https://www.almeer-saudi.com/about-us/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                          Page 2
+
+[[PAGE 3]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                          Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ Vision, mission and stated values
+ The company vision emphasizes customer satisfaction, steady growth, continuous improvement, innovation, employee
+ motivation and becoming a reliable partner to clients. The mission emphasizes delivering services to quality standards that
+ meet or exceed client expectations, with quality and safety as corporate commitments. The company highlights expertise,
+ professionalism, customer support, consistency, and a certified integrated management system covering quality, environment
+ and occupational health and safety. These are company-stated positioning statements, not independently measured
+ performance claims.
+ Source: https://www.almeer-saudi.com/about-us/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Industries served
+ The website identifies Oil & Gas, petrochemical plants, refineries, power generation, electrical utilities, water and wastewater,
+ desalination plants, industrial manufacturing, infrastructure projects, renewable energy, and mining and metals as target
+ sectors. The broader company profile also mentions fertilizer, utility, mining and allied process industries. Do not assume
+ every listed service is offered in every sector; match the service to the relevant source page and project references.
+ Source: https://www.almeer-saudi.com/engineering-studies-digital-engineering/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ EPC services and delivery models
+ AlMeer describes EPC as managing and coordinating project engineering, procurement and construction. The company says
+ it can operate as prime contractor, subcontractor or joint-venture partner depending on project requirements, self-perform
+ construction and engineering work, and provide single-source project capability. The website and 2023 profile identify the
+ following models:
+
+ LSTK means Lump Sum Turnkey. AlMeer describes turnkey construction across mechanical, electrical, instrumentation and
+ civil works. It takes responsibility for coordinating project delivery and handing over a completed solution under the agreed
+ turnkey arrangement.
+
+ LSPB means Lump Sum Procure Build / Lump Sum Procure and Build. AlMeer describes taking responsibility for
+ procurement and building activities, using supplier relationships to support efficient procurement and construction.
+
+ EPIC means Engineering, Procurement, Installation and Commissioning. The EPIC page describes coordinated engineering,
+ procurement, installation, construction and commissioning, with testing, inspection and validation to verify functionality and
+ conformance to design specifications. The company identifies upstream production facilities, gathering centres and
+ wellheads, refinery construction, transmission lines, telecommunications installations, water/wastewater treatment, power
+ generation, startup and commissioning, and substations as solution areas.
+
+ The 2023 company profile also uses the phrase EPC alongside LSTK and LSPB. The website has a separate EPIC page.
+ Preserve the source-specific wording rather than treating these commercial acronyms as interchangeable.
+ Source: https://www.almeer-saudi.com/services/epic/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Civil and mechanical construction - profile details
+ The 2023 company profile describes turnkey projects for refineries, oil and gas installations, petrochemical and fertilizer
+ plants, power, water and utility plants. Civil and mechanical construction activities listed include:
+ - Pipeline construction in carbon steel, stainless steel, FBE-coated, RTR, RTP, GRP and HDPE systems, both aboveground
+ and underground.
+ - Cross-country piping, flow lines, manifolds, headers, block valve stations, pressure-reducing terminals, launcher/receiver
+ stations and associated works.
+ - Process plant piping and major/minor plant installations, including static and rotating equipment installation.
+ - Mothballing and revalidation services, including cleaning, scraping and decruding.
+ - Field and workshop fabrication of steel structures, piping and spools.
+ - Industrial fire-fighting and HVAC works.
+ - Foundations for static and rotating equipment, pipe bridges, pipe racks, pipe supports, valve and vessel pits.
+ - Construction of substations, control rooms, process buildings and utility buildings.
+ - Roads, culverts, drainage, grading, filling, landscaping, fencing and right-of-way works.
+ - Industrial blasting and painting.
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                          Page 3
+
+[[PAGE 4]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                          Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ The 2023 profile states that relevant work may include detailed design, supply, installation, FAT, SAT, testing and
+ commissioning. Treat this as company-profile capability information from the 2023 brochure, not as a guarantee of scope on
+ a specific current contract.
+ Source: https://www.almeer-saudi.com/wp-content/uploads/2023/09/AlMeer-Saudi-Technical-Services-Co.-Profile.pdf | source_type=official_pdf |
+ retrieved_at=2026-12-03
+
+
+
+ Maintenance services - overview
+ The website lists turnkey maintenance, shutdowns and turnarounds / T&I, mechanical maintenance, electrical and
+ instrumentation maintenance, and retrofitting and upgrades. Turnkey maintenance is described as taking responsibility for
+ maintaining client facilities and systems with a focus on reliability and uptime. Shutdown and T&I work covers planned
+ maintenance, repair and inspection during facility shutdown windows. Retrofitting and upgrades aim to improve performance
+ and incorporate new technology into existing systems, equipment, machinery and infrastructure.
+
+ The 2023 profile describes maintenance services for oil and gas, chemical and petrochemical plants, refineries, utilities,
+ manufacturing sites and other industrial/commercial operations. It references long- and short-term maintenance service
+ contracts, emergency shutdown support and reducing unplanned downtime. It lists routine, preventive and breakdown
+ maintenance; turnaround and inspection; condition monitoring, diagnostics and equipment health surveys; minor and major
+ overhauls of turbines, compressors, pumps and other rotating equipment; maintenance of flow lines, wellheads, manifolds
+ and static equipment; instrumentation, control systems, SCADA and telemetry; fire and gas detection; high-, medium- and
+ low-voltage electrical equipment; cathodic protection; and provision/secondment of engineers, supervisors and skilled
+ personnel.
+
+ The profile mentions maintenance clients/organizations in its historical capability narrative, including Saudi Aramco, SABIC,
+ Al Khafji Joint Operations, Kuwait Oil Company and the Kuwait Ministry of Electricity and Water. This historic brochure
+ wording must not be used to claim that every organization is a current Saudi customer.
+ Source: https://www.almeer-saudi.com/services/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Mechanical maintenance
+ AlMeer says its mechanical maintenance work serves oil production facilities, refineries, oil piers and terminals, petrochemical
+ plants, power stations, water distillation plants and pumping stations. Activities listed on the website include maintenance of
+ plants, pipelines, wellheads, manifolds and other static equipment; condition monitoring and diagnostics; routine, preventive
+ and breakdown maintenance of static and rotating equipment in the field and workshop; maintenance, overhaul,
+ refurbishment, testing and calibration of mechanical, safety-relief and control valves; pipeline revalidation, mothballing, online
+ leak sealing, reconditioning and repairs; blasting, painting and coating; and minor/major overhauls of turbines, compressors,
+ engines, pumps and other rotating equipment. The website mentions condition-based monitoring and predictive-maintenance
+ software as approaches used to reduce downtime.
+ Source: https://www.almeer-saudi.com/services/mechanical-maintenance/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Electrical and instrumentation maintenance
+ The website describes maintenance and T&I services in oil production facilities, refineries, oil piers and terminals,
+ petrochemical plants, power stations, water distillation plants and pumping stations. Listed activities include maintenance of
+ substations, electrical distribution systems, electrical-system operation and electrical installations; high-, medium- and
+ low-voltage testing and condition monitoring; fire and gas detection and protection systems; field instrumentation and
+ instrument-system packages; DCS and auxiliary control systems; SCADA; PLC; telemetry and wireless networks; process
+ analyzers and analytical systems; and well emergency shutdown (ESD) systems.
+
+ The 2023 profile adds electrical EPC and maintenance capabilities including design, supply and construction of LV/MV/HV
+ substations; installation and commissioning of transformers, switchgear, UPS and other electrical equipment; testing and
+ commissioning of substations; fire alarm and fire-detection/protection systems; power-system correction and upgrades;
+ MV/HV switchgear, ATS, MTS, bus ducts, motors and transformers; power-monitoring systems; industrial
+ electrical/electromechanical projects; electrical automation and control; public-address and CCTV systems; control, protection
+ and measurement systems; earthing, lightning protection, cathodic protection, fiber-optic cabling and lighting systems.
+
+ The same brochure lists instrumentation design, supply and installation of pressure, level and flow transmitters; transmitter
+ and positioner upgrades; analyzer maintenance; testing, repair, overhaul and calibration of process instrumentation, control
+ valves, fire and gas systems, process analyzers, automation controls, fluid/gas-flow controls and metrology; control panel and
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                          Page 4
+
+[[PAGE 5]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                          Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ enclosure fabrication; junction boxes, cable trays and support systems; instrumentation installation, panel
+ integration/modification, instrument replacement/retrofit, loop testing, cable splicing/termination, loop checking, functional
+ testing, valve testing, leak testing and shutdown support.
+ Source: https://www.almeer-saudi.com/services/ei-maintenance/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Systems integration and industrial automation
+ AlMeer describes automation services for plant control, ranging from machine control panels to PLC, network and SCADA
+ systems. Listed capabilities include instrumentation and control-system engineering, configuration and integration;
+ control-system engineering and integration; factory acceptance testing (FAT), site acceptance testing (SAT), and site
+ installation; Distributed Control Systems (DCS); Programmable Logic Controllers (PLC); Emergency Shutdown Systems
+ (ESD); SCADA; telemetry; Plant Information LANs; tank gauging and supervisory controls; conventional control-system
+ upgrades; PLC input/output upgrades; PLC/HMI software testing; user documentation; alarm-management configuration; and
+ onsite troubleshooting and repair. The 2023 profile says automation scope can run from feasibility study and engineering
+ through supply, installation, testing, commissioning and handover.
+ Source: https://www.almeer-saudi.com/services/specialized-services/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Valve services
+ The website lists in-service/online valve testing, routine repairs during outages and turnarounds, onsite valve repair and
+ testing, and workshop/shop repair and testing. It identifies gate, globe, check, ball and butterfly valves, as well as mounted
+ AOV and MOV actuators. The 2023 profile also lists maintenance, repair, overhaul, refurbishment, testing and calibration of
+ mechanical, safety-relief, control and ESD valves; flange-facing, beveling, machining, cutting, online leak sealing, bolt
+ torquing and tensioning. Avoid promising a particular valve size, pressure class, standard, turnaround time or certification
+ unless an approved technical document supports it.
+ Source: https://www.almeer-saudi.com/services/specialized-services/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Analyzer maintenance services
+ AlMeer says its analyzer services cover gas analyzers, chromatographs, infrared spectrometers and other analytical
+ equipment for chemical, petroleum-refining, environmental and related industries. The company lists onsite field services,
+ performance audits, commissioning support and technical assistance. Project examples in the public register include process
+ analyzer maintenance, analyzer preventive maintenance and repair, gas analyzer repair/calibration, WCM and BS&W
+ analyzer work, hazard-gas remote calibration and sulfur-pit analyzer commissioning. Project titles alone do not establish
+ detailed equipment models or exact methods.
+ Source: https://www.almeer-saudi.com/services/specialized-services/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Calibration services and laboratory references
+ The current specialized-services page says the calibration division uses equipment described as UKAS/NIST certified and
+ offers calibration, testing and repair of process instrumentation; overhaul, refurbishment and calibration of safety, control,
+ mechanical and ESD valves; onsite calibration and testing of process instruments and valves; field and onsite commissioning;
+ rental of electrical instrument test equipment; and fiber-optic testing services.
+
+ The 2023 company profile states that AlMeer calibration and services laboratory is certified by ISO 17025. The profile
+ separately describes Beamex equipment calibration/certification and inspection-unit device calibration among project
+ examples. Because the website and brochure are not substitutes for current certificate copies, the assistant should answer
+ certification-status questions by saying the public profile makes these claims and request/point to current controlled
+ certificates for validity, scope, issuing body, expiry and covered locations.
+ Source: https://www.almeer-saudi.com/services/specialized-services/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Bolt torquing and tensioning
+ The company describes bolting solutions that include bolt-tightening and bolt-tensioning tools and equipment, qualified
+ engineers and technicians, onsite services and commissioning. It emphasizes flange-joint integrity and says these services
+ are delivered under its ISO 9001 quality system. The 2023 profile additionally lists hydraulic torquing during shutdowns,
+ online leak sealing and flange-facing, beveling, machining and cutting.
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                          Page 5
+
+[[PAGE 6]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                          Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ Source: https://www.almeer-saudi.com/services/specialized-services/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Cathodic protection
+ AlMeer lists cathodic-protection testing of pH, soil and water resistivity, redox potential and pipe-to-soil potential;
+ offshore-platform potential surveys; Pearson pipe-location surveys and coating inspection; corrosion investigations including
+ stray-current analysis; interference studies and mitigation; conceptual and detailed cathodic-protection design with material
+ lists, installation drawings and instructions; field supervision of installation; commissioning with reports, maintenance
+ instructions and personnel training; and periodic surveys of existing systems. The 2023 profile also includes
+ cathodic-protection systems within its electrical construction/maintenance capabilities.
+ Source: https://www.almeer-saudi.com/services/specialized-services/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Mothballing and asset preservation
+ AlMeer describes mothballing as preservation of idle equipment and facilities against corrosive atmospheric elements,
+ intended to maintain asset integrity and reduce avoidable operating costs. Its public descriptions include mothballing and
+ revalidation of pipelines and off-plot piping, including cleaning, scraping and decruding. One project-register entry is
+ mothballing of off-plot piping using nitrogen at Saudi Aramco SGPD facilities (completion year 2023); another is revalidation
+ and mothballing of SAGPD gas flowlines and trunklines (2021).
+ Source: https://www.almeer-saudi.com/services/specialized-services/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Blasting and painting
+ AlMeer lists painting, scaffolding, grit blasting, hydro-blasting, ultra-high-pressure (UHP) blasting, structural and pipe painting,
+ coatings, tank cleaning, engine-room painting, and coating work on decks, hatches and pipelines. The website also mentions
+ environmental considerations in carrying out these services. The 2023 profile refers to coating repairs, industrial blasting and
+ painting, and composite materials. Specific coating systems, surface-preparation grades, DFT requirements, products and
+ warranties must be taken from project-specific technical documents.
+ Source: https://www.almeer-saudi.com/services/specialized-services/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Wellhead maintenance
+ The website lists routine wellhead inspections, pressure testing of wellheads and components, function testing of valves and
+ actuators, lubrication of moving parts, and repair or replacement of damaged or worn components. The public project register
+ includes maintenance of well ESD and hydraulic panels. The assistant should not infer wellhead pressure ratings, testing
+ protocols or operational limits without approved technical procedures.
+ Source: https://www.almeer-saudi.com/services/specialized-services/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Engineering studies and digital engineering
+ AlMeer describes multidisciplinary design and engineering studies supporting planning, execution, operation and
+ maintenance of industrial facilities, including greenfield and brownfield work in Oil & Gas, petrochemical, power, utilities,
+ water and industrial sectors. The engineering page names Saudi Aramco Engineering Standards (SAES), SABIC
+ Engineering Standards (SES), IEC, IEEE, NFPA, API, ASME, ISO and client-specific requirements as referenced standards.
+ Actual project applicability depends on the contract and approved design basis.
+
+ Engineering design/drafting includes as-built P&IDs; electrical single-line diagrams (SLDs); general-arrangement drawings;
+ instrument-loop drawings; cable-routing drawings; isometrics; plot plans; underground-utility drawings; civil/structural
+ drawings; AutoCAD 2D drafting for electrical, instrumentation, mechanical, civil, architectural, shop and IFC updates;
+ red-markup incorporation; MicroStation drafting; electrical distribution networks; plant layouts; utility mapping; infrastructure
+ projects and CAD conversion.
+
+ Saudi Aramco iPlant document services include upload of IFC and as-built drawings; engineering document
+ registration/indexing; metadata verification; revision/version control; engineering document quality review; document
+ numbering per Saudi Aramco standards; vendor drawing submissions; transmittals; final handover; Master Drawing Register
+ (MDR) preparation; coordination with client document-control teams; retrieval and updates; and alignment with Saudi Aramco
+ engineering document-management procedures.
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                          Page 6
+
+[[PAGE 7]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                             Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ Electrical studies using ETAP include load-flow analysis, short-circuit analysis, arc-flash hazard analysis, protection
+ coordination, motor-starting analysis, relay coordination, harmonic analysis, transient stability, cable ampacity, ground-grid
+ analysis, voltage-drop analysis, power-factor correction and electrical-system expansion studies. Power-system protection
+ studies are described as design and verification of protection schemes for selective fault isolation and system reliability.
+
+ Project controls and risk management include risk registers, workshops, mitigation plans, heat maps, monitoring reports,
+ quantitative schedule risk analysis using Monte Carlo simulation, schedule confidence levels, critical risk identification,
+ P50/P80 completion dates, delay analysis, contingency recommendations, probability-distribution curves and cost-risk
+ analysis.
+
+ Digital as-builting uses laser scanning to collect field data for 3D models and as-built documentation. Engineering document
+ management covers drawing revisions, document control, engineering data, revision histories, master document registers
+ and electronic document management. Engineering calculations include cable sizing, voltage drop, lighting, earthing,
+ structural, pipe stress, equipment foundation and HVAC load calculations.
+ Source: https://www.almeer-saudi.com/engineering-studies-digital-engineering/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Engineering software named on the current engineering
+ page
+ The engineering page lists ETAP, AutoCAD, MicroStation, AutoSACS, Primavera P6, MS Project, SmartPlant (SPID),
+ SmartPlant 3D, AVEVA E3D, DIALux, MATLAB and Excel VBA as software expertise. The 2023 company profile additionally
+ names EPROMIS ERP for data analysis and management, FOCUS RT for business operations/accounting, Office 365,
+ Adobe Acrobat Pro, Primavera P6, ETAP, MATLAB, DIALux, SolidWorks, AutoCAD and MicroStation. The source/date
+ should be retained when retrieving this list because the profile and webpage may describe different periods and disciplines.
+ Source: https://www.almeer-saudi.com/engineering-studies-digital-engineering/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ IT, Oracle, AI and data services
+ A separate IT Services page presents AlMeer Saudi as Oracle Partner Network Certified and describes end-to-end Oracle
+ implementation, E-Business Suite (EBS) to Fusion migration, application managed services, analytics and AI in Saudi Arabia
+ and the Middle East. The page presents Oracle Cloud Applications, Oracle Cloud HCM (Core HR, payroll, talent
+ management, workforce planning), Oracle Cloud ERP (financials, procurement, project management, risk management and
+ enterprise performance), Oracle SCM Cloud (inventory, supply planning, manufacturing and logistics), Oracle EPM
+ (planning/budgeting, financial consolidation and profitability analysis), and Oracle E-Business Suite implementation,
+ upgrades, support and managed operations.
+
+ Platform and data services include Oracle PaaS / Oracle Integration Cloud (OIC), Visual Builder Cloud Service, Oracle APEX
+ development, Oracle Cloud Infrastructure (OCI) strategy/migration/architecture/security/business continuity, business
+ intelligence, executive dashboards, predictive analytics, AI automation, data warehousing/lakes and data governance.
+
+ The page describes DMOne platform tools: Data Migration (Oracle Fusion/EBS migration with validation/audit trails);
+ ConfigIQ (environment comparison, drift detection and deployment promotion); MaskIQ (data masking for non-production
+ Oracle environments); ArchiveIQ (legacy archiving with compliance and search); DeployIQ (automated deployment/release
+ management, approvals and rollback); and DocIQ (AI document automation for invoice processing, extraction and ERP
+ integration).
+
+ The IT page claims 200+ consultants, 3 regions (India, Middle East, UK) and 14+ years of Oracle applications depth. It also
+ says Oracle Cloud services are delivered through a certified implementation partnership with eAppSys, described on the
+ page as an Oracle-accredited systems integrator with 200+ consultants and 15+ years of Oracle Cloud delivery experience
+ across the UK, US, India and MEA. Treat partner-delivery figures as partnership claims, not automatically as AlMeer Saudi
+ employee counts. The page describes delivery as onshore, offshore or blended and emphasizes de-risked delivery, faster
+ time-to-value, lower total cost and ongoing value beyond go-live.
+ Source: https://www.almeer-saudi.com/it-services/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                             Page 7
+
+[[PAGE 8]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                            Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ Quality, health, safety and environment (QHSE)
+ The QHS Policy & Accolades page displays ISO 9001, ISO 14001 and ISO 45001 certification logos and describes a safety
+ culture focused on safe working conditions, accident prevention, shared responsibility and protection of health, safety and the
+ environment. The 2023 company profile states ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018 management-system
+ standards. However, that same profile also uses the older wording that the safety management system is OHSAS 18001
+ certified. The calibration portion of the 2023 profile separately says the calibration and services laboratory is ISO/IEC 17025
+ certified.
+
+ Because website graphics and dated brochures do not establish present validity, scope or accreditation, the RAG assistant
+ must not claim that any certificate is currently valid unless a current certificate document is in the approved corpus. A safe
+ answer should say which public page or dated brochure makes the claim and identify the need to verify certificate number,
+ scope, issuing body, covered entity/site and expiry date. The page also shows HSE activities, training photographs and
+ accolades, but the image captions do not provide enough details to identify each award reliably.
+ Source: https://www.almeer-saudi.com/qhs-policy/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Company leadership and public team listing
+ The public Our Team page lists these roles/names at the time of retrieval: Abdullah Adnan Almeer - Chairman; Hamad
+ AlMeer - Vice Chairman; Hani Al Qubaie - Vice Chairman; Gulam Mustafa - President & CEO; Furquan Mohammed - Vice
+ President; Mohammed Khaja - Estimation & Proposal Manager; Imran Jameel - Safety Manager; Mirza Yaseen - Quality
+ Manager. This is a website snapshot from 2026-12-03 and may change. It is not an authoritative staff directory; do not infer
+ contact details or reporting lines.
+ Source: https://www.almeer-saudi.com/our-team/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Careers and recruitment information
+ The careers page describes employee development, workshops, mentorship, skill enhancement, work-life balance, employee
+ well-being, diversity, respect and safety in office and field work. At retrieval on 2026-12-03, the page lists Estimation Engineer
+ (Mechanical), Contract Administrator, Executive Secretary and IT System Administrator roles. These listings can change; the
+ assistant must always check the live careers page before saying a vacancy remains open.
+
+ The Estimation Engineer (Mechanical) page describes tender-document and BOQ review, quantity take-off,
+ vendor/subcontractor enquiries, tender study reports, bid strategies, method-statement coordination, cost resources and
+ man-hours, pre-tender site visits, vendor technical/commercial comparison, bid-document preparation, technical
+ clarifications, commercial negotiations and technical proposals. Published requirements include a BE or Master's in
+ Mechanical Engineering, 7-10 years of estimation experience, large Oil & Gas EPC/LSTK experience, ERP and MS Office
+ familiarity, analytical ability, estimating techniques and communication skills.
+
+ The Contract Administrator listing covers post-award contract administration, monitoring financial/schedule/technical
+ progress, project performance reporting, cost/revenue/risk/progress tracking, contract compliance, client/project-team
+ interaction, warranties/bonds/insurance guarantees, change orders, document traceability, milestone plans, cost-control and
+ revenue projections, and invoicing aligned to milestones. The page states a degree in engineering/business administration or
+ equivalent and at least five years of post-award contract administration experience; Saudi contracting and Saudi Aramco
+ contract knowledge is an advantage.
+
+ The Executive Secretary listing describes executive calendars, meetings, correspondence, reports, presentations, records,
+ minutes, internal/external stakeholder coordination and confidentiality. The posted page lists Saudi national female applicants
+ only, a preferred bachelor's degree in business/management or related area, and 4-5 years of experience.
+
+ The IT System Administrator listing describes software/hardware/network setup, infrastructure security and performance,
+ troubleshooting, upgrades, ERP support, IT purchasing, network availability, security monitoring, technical documentation
+ and user support. Published requirements include a bachelor's degree in computer science or IT and three years of system
+ administration experience, with hardware, network infrastructure and testing-protocol capabilities. All role criteria and vacancy
+ status must be rechecked on the live source before answering candidate questions.
+ Source: https://www.almeer-saudi.com/careers/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                            Page 8
+
+[[PAGE 9]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                          Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ Company contact details
+ The official website lists the AlMeer Saudi office at B1, B3 & B5, AlMoosa Building, King Faisal Bin Abdulaziz Road, Al
+ Yarmouk, P.O. Box 1069, Al Khobar, Kingdom of Saudi Arabia. The website footer also presents a shorter address format as
+ 1069, B1 & B5 AlMoosa Building, Yarmook, Al Khobar 31952. Published general contact email: info@almeer-saudi.com.
+ Published phone: +966 13 8810055. The 2023 company profile shows a fax number +966 13 881 0077; treat this as historical
+ profile data and verify before use. No direct contact person should be invented.
+ Source: https://www.almeer-saudi.com/about-us/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Group footprint and history
+ The About page presents the AlMeer Group as established in 1978. It identifies Kuwait as the parent/foundation of the group;
+ Chennai, India as an engineering-support branch established in 2006; Integrated Petroleum Services / AlMeer Al Iraqiya in
+ Iraq as established in 2009; AlMeer Saudi as established in 2009 and based in Al-Khobar; and AlMeer Gulf in Bahrain as
+ established in 2019. The company describes group operations/market presence in Kuwait, Saudi Arabia, Bahrain, UAE, Iraq
+ and India on its About page. A group presence statement should not be represented as proof that the Saudi legal entity itself
+ operates offices in every listed country.
+ Source: https://www.almeer-saudi.com/about-us/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Selected project announcements - detailed public
+ descriptions
+ Saudi Aramco long-term agreement for kingdom-wide electrical infrastructure: An announcement dated 7 March 2024 states
+ that AlMeer Saudi signed a Long-Term Agreement with Saudi Aramco for 5 + 2 years, covering power-system projects across
+ Aramco locations in the Kingdom. Scope described includes power transformers, switchgear, power and fiber-optic cables,
+ power-system automation and associated civil works. The described lifecycle includes design, engineering, procurement,
+ construction, installation, testing, pre-commissioning and commissioning. Locations named include Dhahran, Riyadh,
+ Jeddah, Yanbu, Abqaiq and Khursaniyah. The public page describes a seven-year project type; verify the contract's current
+ status and exact term before representing it as active.
+
+ North Ghawar groundwater-well relocation: An announcement dated 8 June 2024 describes a Saudi Aramco LSTK project to
+ relocate 11 groundwater wells at 11 Gas Oil Separation Plants (GOSPs) in North Ghawar. Scope includes detailed
+ engineering, procurement, installation and commissioning of electrical submersible pumps (ESPs), metallic and non-metallic
+ piping connecting to each GOSP, well topside facilities, and associated civil, electrical, instrumentation and control works.
+
+ Riyadh Airport Electrical Enhancement Project - Package 9: An announcement dated 10 August 2025 says AlMeer signed a
+ contract with Riyadh Airports Company for Package 9. The page describes an LSTK contract including detailed design
+ engineering, procurement, construction and commissioning; strict adherence to safety/industry requirements; coordination
+ with the airport shutdown schedule to support continuous operation of King Khalid International Airport; and planned
+ establishment of a Riyadh branch office and workshop. The announcement describes this as AlMeer's first entry into Riyadh
+ and an expansion beyond oil and gas.
+
+ Sea Island #2 T&I: The project register lists completion in 2024 for Saudi Aramco. The table description says testing,
+ inspection and repair at Ras Tanura with piping, structural, blasting, coating, electrical and instrumentation scope.
+
+ Valves overhauling and testing Phase II: The project listing/announcement describes testing, overhauling, repair and
+ calibration of more than 300 valves at Petro Rabigh during the 2025 shutdown, with the described project scope completed
+ within 45 days.
+
+ Other featured project summaries on the projects page include pilot-plant and process-research equipment maintenance at
+ Saudi Aramco Dhahran (skilled manpower for maintenance/repair); arc-flash mitigation system design, supply and installation
+ in existing substations (ERMS, relays, control and power cables, associated civil/electrical work); ESD/HIPS hydraulic panel
+ preventive maintenance and repair; fire-and-gas detection system maintenance at onshore/offshore facilities; and T&I work at
+ Sea Island and North Pier facilities. Not every featured tile has a unique project detail page or a full scope description in the
+ public source.
+ Source: https://www.almeer-saudi.com/projects/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                          Page 9
+
+[[PAGE 10]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                        Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ Public brochure - 2023 profile summary
+ Official 11-page AlMeer Saudi Technical Services Co. profile PDF, linked from the official website and retrieved on
+ 2026-12-03. The brochure says AlMeer Saudi was established in 2009 and is a subsidiary of AlMeer Group (established
+ 1978). It outlines EPC/LSTK/LSPB and maintenance work in oil and gas plants, refineries, petrochemicals, fertilizers, power,
+ utility, water, mining and allied process industries. It describes civil, structural, mechanical, electrical, instrumentation/control
+ and telecommunications disciplines; company vision/mission; team and resources; core strengths; maintenance;
+ engineering/procurement/project planning; quality and safety; and client registrations/approvals.
+
+ The profile states that the Saudi office is at Al Moosa Building, Yarmook, Al Khobar; that the company owns a fabrication and
+ maintenance workshop and a storage yard for materials, machinery and heavy equipment; and that it maintains tools, tackles,
+ equipment and a vehicle fleet. These are claims in a 2023 brochure and should be confirmed with current company sources
+ before the assistant presents them as current operational facts.
+
+ The profile lists the following major-client registrations/vendor numbers under a historical approvals section: Saudi Aramco -
+ 10041487; SABIC - 505713; KJO - 102940; Marafiq - 3701; Ma'aden - 12270; Yasref - 101203; Petro Rabigh - 102892; Saudi
+ Electricity Company - 5002289; SATORP - 12082. These are transcribed from the 2023 PDF and are not a verification of
+ active/current vendor status.
+
+ The profile also describes the company as committed to Saudization and training/development of Saudi national employees.
+ Keep this as a dated company-profile statement, not a current workforce-composition statistic.
+ Source: https://www.almeer-saudi.com/wp-content/uploads/2023/09/AlMeer-Saudi-Technical-Services-Co.-Profile.pdf | source_type=official_pdf |
+ retrieved_at=2026-12-03
+
+
+
+ Historical brochure reference - 2016
+ The website has also hosted an older AlMeer Saudi PDF at the 2016 upload path. This document should be treated as a
+ historical source only. Its capabilities, approvals, contact details, software, certificates, clients and organizational claims may
+ be outdated. It should not supersede the more recent website or the 2023 profile. Include it only when the user asks historical
+ questions or when a dated comparison is relevant.
+ Source: https://www.almeer-saudi.com/wp-content/uploads/2016/12/AlMeer-Saudi.pdf | source_type=official_pdf | retrieved_at=2026-12-03
+
+
+
+ Data-quality and conflict notes for RAG
+ Important data-quality controls:
+ 1. Group founding date versus Saudi entity date: 1978 refers to AlMeer Group; the Saudi entity is shown as established in
+ 2009. Do not answer that AlMeer Saudi itself was founded in 1978 without qualification.
+ 2. Company name: official pages use AlMeer Saudi Technical Services Co. and Co. W.L.L.; preserve the form used by the
+ source.
+ 3. Home-page counters: the captured website text shows zero-plus placeholders for projects, years, presence, employees,
+ clients, team and awards. These are likely broken/dynamic counters and must not be indexed as actual zero values or factual
+ counts.
+ 4. QHSE certificates: the current QHS page displays ISO 9001/14001/45001 logos; the 2023 brochure states ISO 9001:2015,
+ ISO 14001:2015, ISO 45001:2018, and elsewhere says OHSAS 18001; the same brochure says the calibration lab is ISO
+ 17025. Keep source date and exact statement; require current certificates to confirm validity/scope.
+ 5. IT delivery metrics and Oracle partnership: the IT page's 200+ consultants / 14+ years claims and eAppSys's 200+
+ consultants / 15+ years of Oracle delivery claims may describe the partner/delivery ecosystem rather than AlMeer Saudi
+ direct employees. Attribute carefully.
+ 6. Project register: the official table has 105 entries with completion years from 2012 to 2025. It is a published register, not
+ necessarily a complete project history. Some project names contain typos/abbreviations. Preserve original names or explicitly
+ mark editorial normalization.
+ 7. Careers page: job listings are dynamic. Never state that a role is currently open without checking the live page and posting
+ state.
+ 8. Profile PDF: the 2023 brochure has text-extraction/encoding issues. Its visual page images were checked; for further
+ ingestion, use PDF page rendering and visual verification when extracted text is garbled.
+ 9. Public information only: this pack does not contain confidential client documents, technical procedures, engineering
+ drawings, detailed work packs, pricing, tender documents, incident records, contracts, or internal HR policies. Do not
+ fabricate such information.
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                          Page 10
+
+[[PAGE 11]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                          Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ Source: https://www.almeer-saudi.com/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+ Recommended RAG retrieval metadata
+ Recommended metadata fields for each chunk:
+ - company: AlMeer Saudi Technical Services Co.
+ - business_unit: company | industrial | oracle_it | projects | qhs | hr
+ - content_type: company_profile | service_description | project_record | project_announcement | engineering_capability |
+ certification_claim | careers_listing | contact | glossary
+ - source_type: official_website | official_pdf
+ - source_url: exact public source URL
+ - source_title: visible source-page or PDF title
+ - source_date: publication/update date when visible; otherwise null
+ - retrieved_at: 2026-12-03
+ - effective_from / effective_to: only when supported by source evidence
+ - project_year / client / location: for project chunks where available
+ - page_number: for PDF chunks
+ - freshness: current_web_snapshot | dated_brochure | historical_reference
+ - confidence: high for direct explicit source statements; medium for paraphrases; low for ambiguous/duplicated page content
+
+ Suggested chunking: 350-700 tokens per chunk with 50-100 token overlap as a starting point; keep each project as a
+ standalone chunk; keep each service as a standalone chunk; keep acronyms and key technical terms in the same chunk as
+ their explanation. Store each project as structured metadata as well as natural-language text. Use hybrid retrieval (semantic
+ vectors plus BM25 keyword search) because users may ask by project code, acronym, equipment name, client or location.
+
+ Suggested retrieval filters: company-wide questions can search all domains; industrial maintenance questions should
+ prioritize business_unit=industrial; Oracle/AI questions should prioritize business_unit=oracle_it; project/client/year questions
+ should prioritize content_type=project_record or project_announcement; recruitment questions should prioritize
+ business_unit=hr and always check page freshness.
+
+ Answer rule: cite the source title, URL, page number (if PDF) and source date (if known). When two sources conflict, state the
+ conflict and prefer the newer official source only when it clearly supersedes the older one. For missing internal information,
+ say that public sources do not provide it and request an approved internal document.
+ Source: https://www.almeer-saudi.com/projects/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                        Page 11
+
+[[PAGE 12]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                          Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ Technical acronym glossary
+ Acronyms appearing in the public AlMeer material:
+ - EPC: Engineering, Procurement and Construction.
+ - LSTK: Lump Sum Turnkey.
+ - LSPB: Lump Sum Procure Build / Lump Sum Procure and Build.
+ - EPIC: Engineering, Procurement, Installation and Commissioning (the source page title spells out this phrase).
+ - T&I: Turnaround and Inspection.
+ - E&I: Electrical and Instrumentation.
+ - HV / MV / LV: High Voltage / Medium Voltage / Low Voltage.
+ - DCS: Distributed Control System.
+ - PLC: Programmable Logic Controller.
+ - ESD: Emergency Shutdown System.
+ - HIPS: High Integrity Pressure Protection System.
+ - SCADA: Supervisory Control and Data Acquisition.
+ - FAT / SAT: Factory Acceptance Test / Site Acceptance Test.
+ - P&ID: Piping and Instrumentation Diagram.
+ - SLD: Single-Line Diagram.
+ - GOSP: Gas Oil Separation Plant.
+ - ESP: Electrical Submersible Pump.
+ - BS&W: Basic Sediment and Water.
+ - WCM: Water Cut Meter (expansion used in common industry usage; source list uses WCM without expansion, so verify
+ context before expanding in a factual answer).
+ - IFC: Issued for Construction.
+ - MDR: Master Drawing Register.
+ - QSRA: Quantitative Schedule Risk Analysis.
+ - SAES: Saudi Aramco Engineering Standards.
+ - SES: SABIC Engineering Standards.
+ - IEC: International Electrotechnical Commission.
+ - IEEE: Institute of Electrical and Electronics Engineers.
+ - NFPA: National Fire Protection Association.
+ - API: American Petroleum Institute.
+ - ASME: American Society of Mechanical Engineers.
+ - OCI: Oracle Cloud Infrastructure.
+ - HCM: Human Capital Management.
+ - ERP: Enterprise Resource Planning.
+ - SCM: Supply Chain Management.
+ - EPM: Enterprise Performance Management.
+ - OIC: Oracle Integration Cloud.
+ - APEX: Oracle Application Express.
+ - UKAS: United Kingdom Accreditation Service.
+ - NIST: National Institute of Standards and Technology.
+ - AOV / MOV: Air-Operated Valve / Motor-Operated Valve (check the equipment context in the source).
+ Source: https://www.almeer-saudi.com/services/specialized-services/ | source_type=official_website | retrieved_at=2026-12-03
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                        Page 12
+
+[[PAGE 13]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                                   Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ Full public project register - 105 entries
+ The official Projects page displays a complete project list with contract title, client and completion year. The entries below are
+ transcribed and lightly normalized for readability. Numbering follows the website. Where obvious spelling issues occur in the
+ source, a note is included rather than silently changing the record. The register spans 2012 through 2025 and does not
+ necessarily represent every project ever completed by the company.
+
+   No.      Project / contract title                                                                                Client                               Year
+   1        Voltage Conversion at SGPD                                                                              Saudi Aramco                         2025
+
+   2        SGPD UPS Repair & Troubleshooting                                                                       Saudi Aramco                         2025
+
+   3        Maintain SGPD Wells ESD & Hydraulic Panels                                                              Saudi Aramco                         2025
+
+   4        Analyzers Maintenance Service at Abqaiq Plants                                                          Saudi Aramco                         2025
+
+   5        HdGOSP-2 Burn Pit Repair                                                                                Saudi Aramco                         2025
+
+   6        PM for all Valves & Greasing Skid at Shayabah                                                           Saudi Aramco                         2025
+
+   7        NGPD Hydraulic Panel PM Schedule Repair                                                                 Saudi Aramco                         2025
+
+   8        Base Crew Manpower & Equipment - RTPD                                                                   Saudi Aramco                         2024
+
+   9        T&I of Sea Island #2 - Testing and Inspection and repair at Ras Tanura; piping, structural, blasting,   Saudi Aramco                         2024
+            coating, electrical and instrumentation works
+
+   10       Process Analyzer Maintenance at SRF Plant                                                               Saudi Aramco                         2024
+
+   11       Burn Pit Construction & Piping                                                                          Saudi Aramco                         2024
+
+   12       Tap Changers Repair at Substation 90                                                                    Saudi Aramco                         2024
+
+   13       PM & repair for SGPD Analyzers                                                                          Saudi Aramco                         2024
+
+   14       Preventive Maintenance for Ventil Relief Valve Test Benches                                             Saudi Aramco                         2024
+
+   15       Voltage Conversion Phase-III; Dhahran                                                                   Saudi Aramco                         2024
+
+   16       Voltage Conversion Program Phase-III; Southern Area                                                     Saudi Aramco                         2024
+
+   17       RGW & Neutralization Plants Automation                                                                  Saudi Aramco                         2024
+
+   18       IA Tie in Additional Works                                                                              Saudi Aramco                         2023
+
+   19       Design Engineering, Supply & Installation of XLPE Cable & Replacement of Existing LPOF Cable            SABIC / Petro Kemya                  2023
+
+   20       Upgrade Process Automation Systems - Southern Area                                                      Saudi Aramco                         2023
+
+   21       Voltage Conversion of 6 Office Buildings at Dhahran                                                     Saudi Aramco                         2023
+
+   22       ABSF Offshore Platforms ESD Systems Replacement                                                         Saudi Aramco                         2023
+
+   23       Mothballing of Off Plot Piping using Nitrogen at SGPD facilities                                        Saudi Aramco                         2023
+
+   24       Calibration, Inspection and Repairing                                                                   Saudi Aramco                         2023
+
+   25       Repair Scraper Pushers                                                                                  Saudi Aramco                         2023
+
+   26       Installation & Commission Test Bench at UDH                                                             Saudi Aramco                         2023
+
+   27       Maintenance Management Consultancy Services                                                             KJO                                  2023
+
+   28       Power Factor Improvement as per ECRA requirement                                                        SABIC                                2023
+
+   29       Smart Positioners Upgrade in Abqaiq Oil Plants                                                          Saudi Aramco                         2022
+
+   30       HGP Diesel Engines Preventive Maintenance                                                               Saudi Aramco                         2022
+
+   31       Maintenance Services for Analyzer at QSWP                                                               Saudi Aramco                         2022
+
+   32       Electrical & Instrumentation Connection for HAWTAH-831                                                  Saudi Aramco                         2022
+
+   33       Install Two Medium Voltage Cables at F13 Berri Gas Plant (website spells this as "Vables")              Saudi Aramco                         2022
+
+   34       UGP Tool & Machines Repairs                                                                             Saudi Aramco                         2022
+
+   35       Flange Face Machining for UGP                                                                           Saudi Aramco                         2022
+
+   36       Maintain SGPD Wells ESD and Hydraulic Panels                                                            Saudi Aramco                         2022
+
+   37       KM-002E Power Cable Replacement                                                                         Saudi Aramco                         2022
+
+   38       Repair & Calibration of Gas Analyzers                                                                   Al Khafji Joint Operations           2022
+
+   39       NGL CGTG Hazard Gas Remote Calibration                                                                  Saudi Aramco                         2021
+
+   40       Revalidation and Mothballing of SAGPD Gas Flowlines and Trunklines                                      Saudi Aramco                         2021
+
+   41       Red-Eye WCM & BS&W Analyzers Preventive Maintenance & Repair                                            Saudi Aramco                         2021
+
+   42       Replace BPM-0943 Motor Power Cable                                                                      SABIC                                2021
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                                 Page 13
+
+[[PAGE 14]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                      Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+   No.      Project / contract title                                                                   Client                               Year
+   43       Maintenance, Servicing, and Overhauling of Actuated Control Valves                         Al Khafji Joint Operations           2021
+
+   44       PTFE Lining of CS Spool                                                                    SABIC                                2021
+
+   45       Maintenance of Fire & Gas Detection System                                                 Al Khafji Joint Operations           2021
+
+   46       Preventive Maintenance for Ventil Relief Valve Test Benches                                Saudi Aramco                         2021
+
+   47       Valve Greasing and Sealing at SNGL                                                         Saudi Aramco                         2021
+
+   48       Replace Defected MV Cable at Jubail Ar-Razi Plant                                          SABIC                                2021
+
+   49       NGL MP HW Piping Replacement                                                               Saudi Aramco                         2021
+
+   50       Sea Island #4 T&I                                                                          Saudi Aramco                         2021
+
+   51       Installation & Commissioning Test Bench                                                    Saudi Aramco                         2021
+
+   52       Modification of LP Separator Bridle Flushing System                                        Al Khafji Joint Operations           2020
+
+   53       Oil Filtration at KJO Gas Plant                                                            Jalahmi / KJO                        2020
+
+   54       Service to Carry Out Particle Count Test for Lube Oil                                      Jalahmi / KJO                        2020
+
+   55       Replacement of Motor on the Skid of Water Injection for Pump P-573B                        Al Khafji Joint Operations           2020
+
+   56       Maintenance, Servicing, and Overhauling of Actuated Control Valves                         Al Khafji Joint Operations           2020
+
+   57       Installation and Commissioning of Nitrogen Generator Units at UGOSP-04 and UGOSP-13        Saudi Aramco                         2020
+
+   58       SWID Fire Detection Systems Upgrade at QSWP                                                Saudi Aramco                         2020
+
+   59       Voltage conversion of 6 office buildings at Ras Tanura, Abqaiq and Udhailiyah              Saudi Aramco                         2020
+
+   60       Upgrade Control System at Uthmaniyah and Hawiyah GOSPs                                     Saudi Aramco                         2019
+
+   61       Replace Communication Shelter at Hawtah                                                    Saudi Aramco                         2019
+
+   62       Provide Communication Shelters at Four Sites                                               Saudi Aramco                         2019
+
+   63       Installation of Air Compressor at Uthmaniyah Water Supply Plant                            Saudi Aramco                         2019
+
+   64       Troubleshoot & Repair Back-up Diesel Generator Panel                                       Saudi Aramco                         2019
+
+   65       Shedgum Base Crew Services                                                                 Saudi Aramco                         2019
+
+   66       Communications Shelter at Abha & Jizan                                                     Saudi Aramco                         2019
+
+   67       PM for Grease Pump Skids                                                                   Saudi Aramco                         2019
+
+   68       T&I of NP Berth No. 8 & 9                                                                  Saudi Aramco                         2019
+
+   69       Base Crew Services NGPD                                                                    Saudi Aramco                         2018
+
+   70       Replace Remote Control System for Berth 52 Loading Arms                                    Saudi Aramco                         2018
+
+   71       Calibrate / Certify Beamex Equipment                                                       Saudi Aramco                         2018
+
+   72       LED Flood Lights Installation                                                              Saudi Aramco                         2018
+
+   73       Redundant Power Feeder                                                                     Saudi Aramco                         2018
+
+   74       Commissioning of 2 Numbers NSL Sulfur Pit Analyzers                                        Saudi Aramco                         2018
+
+   75       Replace Cable For PH-4 Lox Backup Pump                                                     SABIC                                2018
+
+   76       Gravity Sewer Level Transmitters Installation at Hawtah FCC                                Saudi Aramco                         2018
+
+   77       WCM & BS&W Analyzers Preventive Maintenance & Repair                                       Saudi Aramco                         2017
+
+   78       Replacement of Piping for SAFCO-III Utilities Acid Dosing Pumps                            SABIC                                2016
+
+   79       Offline Valves Repair and Greasing at Shedgum GOSP                                         Saudi Aramco                         2016
+
+   80       Valve Cleaning, Greasing, Sealing and Repair at QSWIP                                      Saudi Aramco                         2015
+
+   81       Assessment of Electrical Equipment                                                         Saudi Aramco                         2014
+
+   82       Roofing Insulation at QSWP for Operations, Laboratory and Maintenance Buildings            Saudi Aramco                         2014
+
+   83       Service Contract for Analyzer Maintenance at Haradh Gas Plant                              Saudi Aramco                         2014
+
+   84       Provide Hydraulic Torquing Services for NGID Total Shutdown                                Saudi Aramco                         2014
+
+   85       Calibration and Recommissioning of Analyzers at KJO Gas Plant                              Al-Khafji Joint Operations           2014
+
+   86       Replace Roofing Insulation of Switchgear Room at Abqaiq Plants                             Saudi Aramco                         2014
+
+   87       Repair of Pressure Control Valves                                                          Saudi Aramco                         2014
+
+   88       Provide Technicians for CPU                                                                Saudi Aramco                         2014
+
+   89       Maintenance, Repair and Overhauling of Valves and Pumps at KJO during Gas Plant Shutdown   Al Khafji Operation                  2013
+
+   90       Maintenance of Valves and Pumps at Water Plant, KJO                                        Al-Khafji Operation                  2013
+
+   91       Service Contract for Analyzers Maintenance                                                 Saudi Aramco                         2013
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                    Page 14
+
+[[PAGE 15]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                              Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+   No.      Project / contract title                                                                           Client                               Year
+   92       Calibration of Rolls Royce Turbine Instrument at Gas Plant                                         Al-Khaji Joint Operation             2013
+
+   93       Well Injection Pump & Motor Lube Oil System Troubleshooting, Repair & Start up at Abqaiq PCR-6     Saudi Aramco                         2013
+
+   94       Valve Troubleshooting, Repair & Testing at Abqaiq NQIP                                             Saudi Aramco                         2013
+
+   95       Valve Joint Leak Troubleshooting and Repair at Abqaiq SWIP                                         Saudi Aramco                         2013
+
+   96       Fabrication of Access Ladders and Safety Cage                                                      Samsung                              2013
+
+   97       Calibration of Inspection Unit devices at HGPD                                                     Saudi Aramco                         2013
+
+   98       Flanged Joint Leak Repair at Abqaiq NWIP                                                           Saudi Aramco                         2013
+
+   99       Fabrication of Transportation Saddles                                                              MIS Arabia                           2013
+
+   100      Fabrication of Pipe Handrails                                                                      Al Bawardi Steel Industrial          2013
+
+   101      Structural Fabrication Works                                                                       Saudi Aramco                         2012
+
+   102      Replacement of Roofing Insulation and Waterproofing for the Roof of Desalter Switchgear Building   Saudi Aramco                         2012
+
+   103      Calibration of PMI, UT Machine & UT Gage at HNGL                                                   Saudi Aramco                         2012
+
+   104      Pump Alignment Job in AWWSU, PR4                                                                   Saudi Aramco                         2012
+
+   105      Fabrication of Channel Base Plates for Qurayyah IPP 380/230kV Substation                           Samsung                              2012
+
+ Project register source: https://www.almeer-saudi.com/projects/
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                            Page 15
+
+[[PAGE 16]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                             Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ Project register - standalone RAG records
+ Each record repeats the project number, title, client and completion year in a complete sentence. These project records
+ intentionally do not invent scope, cost, status or location details when the register itself does not provide them. Detailed
+ announcement pages are cited separately in the project announcements section.
+
+ 001. Voltage Conversion at SGPD
+ Client listed: Saudi Aramco. Completion year listed: 2025. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 002. SGPD UPS Repair & Troubleshooting
+ Client listed: Saudi Aramco. Completion year listed: 2025. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 003. Maintain SGPD Wells ESD & Hydraulic Panels
+ Client listed: Saudi Aramco. Completion year listed: 2025. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 004. Analyzers Maintenance Service at Abqaiq Plants
+ Client listed: Saudi Aramco. Completion year listed: 2025. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 005. HdGOSP-2 Burn Pit Repair
+ Client listed: Saudi Aramco. Completion year listed: 2025. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 006. PM for all Valves & Greasing Skid at Shayabah
+ Client listed: Saudi Aramco. Completion year listed: 2025. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 007. NGPD Hydraulic Panel PM Schedule Repair
+ Client listed: Saudi Aramco. Completion year listed: 2025. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 008. Base Crew Manpower & Equipment - RTPD
+ Client listed: Saudi Aramco. Completion year listed: 2024. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 009. T&I of Sea Island #2 - Testing and Inspection and repair at Ras Tanura; piping, structural, blasting, coating,
+ electrical and instrumentation works
+ Client listed: Saudi Aramco. Completion year listed: 2024. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 010. Process Analyzer Maintenance at SRF Plant
+ Client listed: Saudi Aramco. Completion year listed: 2024. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 011. Burn Pit Construction & Piping
+ Client listed: Saudi Aramco. Completion year listed: 2024. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 012. Tap Changers Repair at Substation 90
+ Client listed: Saudi Aramco. Completion year listed: 2024. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 013. PM & repair for SGPD Analyzers
+ Client listed: Saudi Aramco. Completion year listed: 2024. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 014. Preventive Maintenance for Ventil Relief Valve Test Benches
+ Client listed: Saudi Aramco. Completion year listed: 2024. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 015. Voltage Conversion Phase-III; Dhahran
+ Client listed: Saudi Aramco. Completion year listed: 2024. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                              Page 16
+
+[[PAGE 17]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                              Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ 016. Voltage Conversion Program Phase-III; Southern Area
+ Client listed: Saudi Aramco. Completion year listed: 2024. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 017. RGW & Neutralization Plants Automation
+ Client listed: Saudi Aramco. Completion year listed: 2024. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 018. IA Tie in Additional Works
+ Client listed: Saudi Aramco. Completion year listed: 2023. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 019. Design Engineering, Supply & Installation of XLPE Cable & Replacement of Existing LPOF Cable
+ Client listed: SABIC / Petro Kemya. Completion year listed: 2023. Source: official AlMeer Saudi Projects page. This record confirms the public register
+ entry only; no additional project scope or commercial information is asserted.
+
+ 020. Upgrade Process Automation Systems - Southern Area
+ Client listed: Saudi Aramco. Completion year listed: 2023. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 021. Voltage Conversion of 6 Office Buildings at Dhahran
+ Client listed: Saudi Aramco. Completion year listed: 2023. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 022. ABSF Offshore Platforms ESD Systems Replacement
+ Client listed: Saudi Aramco. Completion year listed: 2023. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 023. Mothballing of Off Plot Piping using Nitrogen at SGPD facilities
+ Client listed: Saudi Aramco. Completion year listed: 2023. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 024. Calibration, Inspection and Repairing
+ Client listed: Saudi Aramco. Completion year listed: 2023. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 025. Repair Scraper Pushers
+ Client listed: Saudi Aramco. Completion year listed: 2023. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 026. Installation & Commission Test Bench at UDH
+ Client listed: Saudi Aramco. Completion year listed: 2023. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 027. Maintenance Management Consultancy Services
+ Client listed: KJO. Completion year listed: 2023. Source: official AlMeer Saudi Projects page. This record confirms the public register entry only; no
+ additional project scope or commercial information is asserted.
+
+ 028. Power Factor Improvement as per ECRA requirement
+ Client listed: SABIC. Completion year listed: 2023. Source: official AlMeer Saudi Projects page. This record confirms the public register entry only; no
+ additional project scope or commercial information is asserted.
+
+ 029. Smart Positioners Upgrade in Abqaiq Oil Plants
+ Client listed: Saudi Aramco. Completion year listed: 2022. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 030. HGP Diesel Engines Preventive Maintenance
+ Client listed: Saudi Aramco. Completion year listed: 2022. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 031. Maintenance Services for Analyzer at QSWP
+ Client listed: Saudi Aramco. Completion year listed: 2022. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 032. Electrical & Instrumentation Connection for HAWTAH-831
+ Client listed: Saudi Aramco. Completion year listed: 2022. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                               Page 17
+
+[[PAGE 18]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                               Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ 033. Install Two Medium Voltage Cables at F13 Berri Gas Plant (website spells this as "Vables")
+ Client listed: Saudi Aramco. Completion year listed: 2022. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 034. UGP Tool & Machines Repairs
+ Client listed: Saudi Aramco. Completion year listed: 2022. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 035. Flange Face Machining for UGP
+ Client listed: Saudi Aramco. Completion year listed: 2022. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 036. Maintain SGPD Wells ESD and Hydraulic Panels
+ Client listed: Saudi Aramco. Completion year listed: 2022. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 037. KM-002E Power Cable Replacement
+ Client listed: Saudi Aramco. Completion year listed: 2022. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 038. Repair & Calibration of Gas Analyzers
+ Client listed: Al Khafji Joint Operations. Completion year listed: 2022. Source: official AlMeer Saudi Projects page. This record confirms the public
+ register entry only; no additional project scope or commercial information is asserted.
+
+ 039. NGL CGTG Hazard Gas Remote Calibration
+ Client listed: Saudi Aramco. Completion year listed: 2021. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 040. Revalidation and Mothballing of SAGPD Gas Flowlines and Trunklines
+ Client listed: Saudi Aramco. Completion year listed: 2021. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 041. Red-Eye WCM & BS&W Analyzers Preventive Maintenance & Repair
+ Client listed: Saudi Aramco. Completion year listed: 2021. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 042. Replace BPM-0943 Motor Power Cable
+ Client listed: SABIC. Completion year listed: 2021. Source: official AlMeer Saudi Projects page. This record confirms the public register entry only; no
+ additional project scope or commercial information is asserted.
+
+ 043. Maintenance, Servicing, and Overhauling of Actuated Control Valves
+ Client listed: Al Khafji Joint Operations. Completion year listed: 2021. Source: official AlMeer Saudi Projects page. This record confirms the public
+ register entry only; no additional project scope or commercial information is asserted.
+
+ 044. PTFE Lining of CS Spool
+ Client listed: SABIC. Completion year listed: 2021. Source: official AlMeer Saudi Projects page. This record confirms the public register entry only; no
+ additional project scope or commercial information is asserted.
+
+ 045. Maintenance of Fire & Gas Detection System
+ Client listed: Al Khafji Joint Operations. Completion year listed: 2021. Source: official AlMeer Saudi Projects page. This record confirms the public
+ register entry only; no additional project scope or commercial information is asserted.
+
+ 046. Preventive Maintenance for Ventil Relief Valve Test Benches
+ Client listed: Saudi Aramco. Completion year listed: 2021. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 047. Valve Greasing and Sealing at SNGL
+ Client listed: Saudi Aramco. Completion year listed: 2021. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 048. Replace Defected MV Cable at Jubail Ar-Razi Plant
+ Client listed: SABIC. Completion year listed: 2021. Source: official AlMeer Saudi Projects page. This record confirms the public register entry only; no
+ additional project scope or commercial information is asserted.
+
+ 049. NGL MP HW Piping Replacement
+ Client listed: Saudi Aramco. Completion year listed: 2021. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                               Page 18
+
+[[PAGE 19]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                               Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ 050. Sea Island #4 T&I
+ Client listed: Saudi Aramco. Completion year listed: 2021. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 051. Installation & Commissioning Test Bench
+ Client listed: Saudi Aramco. Completion year listed: 2021. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 052. Modification of LP Separator Bridle Flushing System
+ Client listed: Al Khafji Joint Operations. Completion year listed: 2020. Source: official AlMeer Saudi Projects page. This record confirms the public
+ register entry only; no additional project scope or commercial information is asserted.
+
+ 053. Oil Filtration at KJO Gas Plant
+ Client listed: Jalahmi / KJO. Completion year listed: 2020. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 054. Service to Carry Out Particle Count Test for Lube Oil
+ Client listed: Jalahmi / KJO. Completion year listed: 2020. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 055. Replacement of Motor on the Skid of Water Injection for Pump P-573B
+ Client listed: Al Khafji Joint Operations. Completion year listed: 2020. Source: official AlMeer Saudi Projects page. This record confirms the public
+ register entry only; no additional project scope or commercial information is asserted.
+
+ 056. Maintenance, Servicing, and Overhauling of Actuated Control Valves
+ Client listed: Al Khafji Joint Operations. Completion year listed: 2020. Source: official AlMeer Saudi Projects page. This record confirms the public
+ register entry only; no additional project scope or commercial information is asserted.
+
+ 057. Installation and Commissioning of Nitrogen Generator Units at UGOSP-04 and UGOSP-13
+ Client listed: Saudi Aramco. Completion year listed: 2020. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 058. SWID Fire Detection Systems Upgrade at QSWP
+ Client listed: Saudi Aramco. Completion year listed: 2020. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 059. Voltage conversion of 6 office buildings at Ras Tanura, Abqaiq and Udhailiyah
+ Client listed: Saudi Aramco. Completion year listed: 2020. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 060. Upgrade Control System at Uthmaniyah and Hawiyah GOSPs
+ Client listed: Saudi Aramco. Completion year listed: 2019. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 061. Replace Communication Shelter at Hawtah
+ Client listed: Saudi Aramco. Completion year listed: 2019. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 062. Provide Communication Shelters at Four Sites
+ Client listed: Saudi Aramco. Completion year listed: 2019. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 063. Installation of Air Compressor at Uthmaniyah Water Supply Plant
+ Client listed: Saudi Aramco. Completion year listed: 2019. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 064. Troubleshoot & Repair Back-up Diesel Generator Panel
+ Client listed: Saudi Aramco. Completion year listed: 2019. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 065. Shedgum Base Crew Services
+ Client listed: Saudi Aramco. Completion year listed: 2019. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 066. Communications Shelter at Abha & Jizan
+ Client listed: Saudi Aramco. Completion year listed: 2019. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                               Page 19
+
+[[PAGE 20]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                              Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ 067. PM for Grease Pump Skids
+ Client listed: Saudi Aramco. Completion year listed: 2019. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 068. T&I of NP Berth No. 8 & 9
+ Client listed: Saudi Aramco. Completion year listed: 2019. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 069. Base Crew Services NGPD
+ Client listed: Saudi Aramco. Completion year listed: 2018. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 070. Replace Remote Control System for Berth 52 Loading Arms
+ Client listed: Saudi Aramco. Completion year listed: 2018. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 071. Calibrate / Certify Beamex Equipment
+ Client listed: Saudi Aramco. Completion year listed: 2018. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 072. LED Flood Lights Installation
+ Client listed: Saudi Aramco. Completion year listed: 2018. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 073. Redundant Power Feeder
+ Client listed: Saudi Aramco. Completion year listed: 2018. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 074. Commissioning of 2 Numbers NSL Sulfur Pit Analyzers
+ Client listed: Saudi Aramco. Completion year listed: 2018. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 075. Replace Cable For PH-4 Lox Backup Pump
+ Client listed: SABIC. Completion year listed: 2018. Source: official AlMeer Saudi Projects page. This record confirms the public register entry only; no
+ additional project scope or commercial information is asserted.
+
+ 076. Gravity Sewer Level Transmitters Installation at Hawtah FCC
+ Client listed: Saudi Aramco. Completion year listed: 2018. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 077. WCM & BS&W Analyzers Preventive Maintenance & Repair
+ Client listed: Saudi Aramco. Completion year listed: 2017. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 078. Replacement of Piping for SAFCO-III Utilities Acid Dosing Pumps
+ Client listed: SABIC. Completion year listed: 2016. Source: official AlMeer Saudi Projects page. This record confirms the public register entry only; no
+ additional project scope or commercial information is asserted.
+
+ 079. Offline Valves Repair and Greasing at Shedgum GOSP
+ Client listed: Saudi Aramco. Completion year listed: 2016. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 080. Valve Cleaning, Greasing, Sealing and Repair at QSWIP
+ Client listed: Saudi Aramco. Completion year listed: 2015. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 081. Assessment of Electrical Equipment
+ Client listed: Saudi Aramco. Completion year listed: 2014. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 082. Roofing Insulation at QSWP for Operations, Laboratory and Maintenance Buildings
+ Client listed: Saudi Aramco. Completion year listed: 2014. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 083. Service Contract for Analyzer Maintenance at Haradh Gas Plant
+ Client listed: Saudi Aramco. Completion year listed: 2014. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                              Page 20
+
+[[PAGE 21]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                               Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ 084. Provide Hydraulic Torquing Services for NGID Total Shutdown
+ Client listed: Saudi Aramco. Completion year listed: 2014. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 085. Calibration and Recommissioning of Analyzers at KJO Gas Plant
+ Client listed: Al-Khafji Joint Operations. Completion year listed: 2014. Source: official AlMeer Saudi Projects page. This record confirms the public
+ register entry only; no additional project scope or commercial information is asserted.
+
+ 086. Replace Roofing Insulation of Switchgear Room at Abqaiq Plants
+ Client listed: Saudi Aramco. Completion year listed: 2014. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 087. Repair of Pressure Control Valves
+ Client listed: Saudi Aramco. Completion year listed: 2014. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 088. Provide Technicians for CPU
+ Client listed: Saudi Aramco. Completion year listed: 2014. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 089. Maintenance, Repair and Overhauling of Valves and Pumps at KJO during Gas Plant Shutdown
+ Client listed: Al Khafji Operation. Completion year listed: 2013. Source: official AlMeer Saudi Projects page. This record confirms the public register
+ entry only; no additional project scope or commercial information is asserted.
+
+ 090. Maintenance of Valves and Pumps at Water Plant, KJO
+ Client listed: Al-Khafji Operation. Completion year listed: 2013. Source: official AlMeer Saudi Projects page. This record confirms the public register
+ entry only; no additional project scope or commercial information is asserted.
+
+ 091. Service Contract for Analyzers Maintenance
+ Client listed: Saudi Aramco. Completion year listed: 2013. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 092. Calibration of Rolls Royce Turbine Instrument at Gas Plant
+ Client listed: Al-Khaji Joint Operation. Completion year listed: 2013. Source: official AlMeer Saudi Projects page. This record confirms the public register
+ entry only; no additional project scope or commercial information is asserted.
+
+ 093. Well Injection Pump & Motor Lube Oil System Troubleshooting, Repair & Start up at Abqaiq PCR-6
+ Client listed: Saudi Aramco. Completion year listed: 2013. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 094. Valve Troubleshooting, Repair & Testing at Abqaiq NQIP
+ Client listed: Saudi Aramco. Completion year listed: 2013. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 095. Valve Joint Leak Troubleshooting and Repair at Abqaiq SWIP
+ Client listed: Saudi Aramco. Completion year listed: 2013. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 096. Fabrication of Access Ladders and Safety Cage
+ Client listed: Samsung. Completion year listed: 2013. Source: official AlMeer Saudi Projects page. This record confirms the public register entry only; no
+ additional project scope or commercial information is asserted.
+
+ 097. Calibration of Inspection Unit devices at HGPD
+ Client listed: Saudi Aramco. Completion year listed: 2013. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 098. Flanged Joint Leak Repair at Abqaiq NWIP
+ Client listed: Saudi Aramco. Completion year listed: 2013. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 099. Fabrication of Transportation Saddles
+ Client listed: MIS Arabia. Completion year listed: 2013. Source: official AlMeer Saudi Projects page. This record confirms the public register entry only;
+ no additional project scope or commercial information is asserted.
+
+ 100. Fabrication of Pipe Handrails
+ Client listed: Al Bawardi Steel Industrial. Completion year listed: 2013. Source: official AlMeer Saudi Projects page. This record confirms the public
+ register entry only; no additional project scope or commercial information is asserted.
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                                Page 21
+
+[[PAGE 22]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                                              Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ 101. Structural Fabrication Works
+ Client listed: Saudi Aramco. Completion year listed: 2012. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 102. Replacement of Roofing Insulation and Waterproofing for the Roof of Desalter Switchgear Building
+ Client listed: Saudi Aramco. Completion year listed: 2012. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 103. Calibration of PMI, UT Machine & UT Gage at HNGL
+ Client listed: Saudi Aramco. Completion year listed: 2012. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 104. Pump Alignment Job in AWWSU, PR4
+ Client listed: Saudi Aramco. Completion year listed: 2012. Source: official AlMeer Saudi Projects page. This record confirms the public register entry
+ only; no additional project scope or commercial information is asserted.
+
+ 105. Fabrication of Channel Base Plates for Qurayyah IPP 380/230kV Substation
+ Client listed: Samsung. Completion year listed: 2012. Source: official AlMeer Saudi Projects page. This record confirms the public register entry only; no
+ additional project scope or commercial information is asserted.
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                                              Page 22
+
+[[PAGE 23]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                             Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ Official source register
+ Use these primary URLs as the canonical source references for refreshes. The site may change, so re-crawl and record
+ retrieval time before updating the corpus. The profile PDFs are linked from the official website; the 2016 profile is historical
+ and should not override current pages.
+
+ Home
+ https://www.almeer-saudi.com/
+
+ About Us
+ https://www.almeer-saudi.com/about-us/
+
+ Services overview
+ https://www.almeer-saudi.com/services/
+
+ EPC
+ https://www.almeer-saudi.com/services/epc/
+
+ EPIC
+ https://www.almeer-saudi.com/services/epic/
+
+ Mechanical Maintenance
+ https://www.almeer-saudi.com/services/mechanical-maintenance/
+
+ E&I Maintenance
+ https://www.almeer-saudi.com/services/ei-maintenance/
+
+ Specialized Services
+ https://www.almeer-saudi.com/services/specialized-services/
+
+ Engineering Studies & Digital Engineering
+ https://www.almeer-saudi.com/engineering-studies-digital-engineering/
+
+ IT Services
+ https://www.almeer-saudi.com/it-services/
+
+ Projects - full project register
+ https://www.almeer-saudi.com/projects/
+
+ QHS Policy & Accolades
+ https://www.almeer-saudi.com/qhs-policy/
+
+ Our Team
+ https://www.almeer-saudi.com/our-team/
+
+ Careers
+ https://www.almeer-saudi.com/careers/
+
+ Long Term Agreement with Saudi Aramco
+ https://www.almeer-saudi.com/on-line-valves-sealing-shaybah/
+
+ North Ghawar groundwater relocation announcement
+ https://www.almeer-saudi.com/almeer-to-replace-5-mccs-in-substation-24/
+
+ Riyadh Airport Package 9 announcement page
+ https://www.almeer-saudi.com/projects/supply-installation-of-communication-shelters/
+
+ Official 2023 company profile PDF (11 pages)
+ https://www.almeer-saudi.com/wp-content/uploads/2023/09/AlMeer-Saudi-Technical-Services-Co.-Profile.pdf
+
+ Historical 2016 profile PDF
+ https://www.almeer-saudi.com/wp-content/uploads/2016/12/AlMeer-Saudi.pdf
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                           Page 23
+
+[[PAGE 24]]
+ALMEER SAUDI | RAG KNOWLEDGE BASE                                                        Public-source corpus | Retrieved 03 Dec 2026
+
+
+
+
+ Recommended next additions from the company
+ For a genuinely useful internal company assistant, ask an authorized AlMeer document owner for approved current copies of:
+ company profile and org chart; current ISO/QHSE certificates and scope statements; HSE policy and safety procedures;
+ technical method statements; work instructions; maintenance procedures; equipment/vendor manuals; project completion
+ reports; project scope and deliverables; approved engineering standards/registers; approved service catalogues; current
+ client/vendor approvals; contact directory; HR policy and onboarding guides; and current career requisitions. Do not ingest
+ client-confidential or controlled engineering documents without permission and access controls.
+
+
+
+
+Source-grounded reference. Verify current facts against official controlled documents.                                      Page 24
