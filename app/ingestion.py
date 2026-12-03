@@ -4,6 +4,7 @@ Run manually:
     python -m app.ingestion --recreate
 """
 import argparse
+import gc
 import logging
 import re
 import uuid
@@ -108,7 +109,12 @@ def ingest(recreate: bool = False) -> int:
     chunks = split_documents(load_documents(find_pdfs()))
     ensure_collection(recreate=recreate)
     store = get_vectorstore()
-    store.add_documents(chunks, ids=[_chunk_id(c) for c in chunks])
+    # Small batches: embedding all chunks at once OOM-kills 512 MB hosts (Render free).
+    for i in range(0, len(chunks), 8):
+        batch = chunks[i : i + 8]
+        store.add_documents(batch, ids=[_chunk_id(c) for c in batch])
+        gc.collect()
+        logger.info("Ingested %d/%d chunks", min(i + 8, len(chunks)), len(chunks))
     logger.info("Ingested %d chunks into '%s'", len(chunks), get_settings().qdrant_collection)
     return len(chunks)
 

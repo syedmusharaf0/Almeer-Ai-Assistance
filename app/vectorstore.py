@@ -23,10 +23,10 @@ class FastEmbedDense(Embeddings):
         from fastembed import TextEmbedding  # lazy: downloads the model on first use
 
         logger.info("Loading dense model %s", model_name)
-        self._model = TextEmbedding(model_name=model_name)
+        self._model = TextEmbedding(model_name=model_name, threads=1)
 
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
-        return [vector.tolist() for vector in self._model.embed(texts)]
+        return [vector.tolist() for vector in self._model.embed(texts, batch_size=8)]
 
     def embed_query(self, text: str) -> list[float]:
         return next(iter(self._model.embed([text]))).tolist()
@@ -38,7 +38,7 @@ def get_client() -> QdrantClient:
     s = get_settings()
     if s.qdrant_url:
         logger.info("Connecting to Qdrant at %s", s.qdrant_url)
-        return QdrantClient(url=s.qdrant_url, api_key=s.qdrant_api_key, timeout=30)
+        return QdrantClient(url=s.qdrant_url, api_key=s.qdrant_api_key, timeout=30, check_compatibility=False)
     logger.info("Using embedded Qdrant at %s", s.qdrant_path)
     return QdrantClient(path=s.qdrant_path)
 
@@ -52,7 +52,7 @@ def get_dense_embeddings() -> FastEmbedDense:
 def get_sparse_embeddings():
     s = get_settings()
     logger.info("Loading sparse model %s", s.sparse_model)
-    return FastEmbedSparse(model_name=s.sparse_model)
+    return FastEmbedSparse(model_name=s.sparse_model, batch_size=8, threads=1)
 
 
 def ensure_collection(recreate: bool = False) -> None:

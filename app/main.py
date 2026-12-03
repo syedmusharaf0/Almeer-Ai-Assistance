@@ -21,7 +21,7 @@ from langgraph.checkpoint.memory import MemorySaver
 
 from app.config import get_settings
 from app.graph import build_graph
-from app.ingestion import ingest
+from app.ingestion import find_pdfs, ingest, load_documents, split_documents
 from app.schemas import ChatRequest, ChatResponse, Source
 from app.vectorstore import collection_size, get_vectorstore
 
@@ -55,12 +55,15 @@ def _startup() -> dict:
     """Blocking startup work (model loading, optional first ingestion)."""
     s = get_settings()
     store = get_vectorstore()  # also creates the collection if missing
-    if collection_size() == 0:
+    # Ingest when empty OR partial (e.g. a previous deploy OOM-killed mid-ingestion).
+    # Deterministic chunk IDs make re-ingestion an update, never a duplicate.
+    expected = len(split_documents(load_documents(find_pdfs())))
+    if collection_size() < expected:
         if s.auto_ingest:
-            logger.info("Collection is empty -> running ingestion")
+            logger.info("Collection has %d/%d chunks -> running ingestion", collection_size(), expected)
             ingest()
         else:
-            logger.warning("Collection is empty and AUTO_INGEST=false. Run: python -m app.ingestion")
+            logger.warning("Collection incomplete and AUTO_INGEST=false. Run: python -m app.ingestion")
     retriever = store.as_retriever(search_kwargs={"k": s.retrieval_k})
     return {"retriever": retriever}
 
