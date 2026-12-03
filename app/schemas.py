@@ -9,6 +9,7 @@ class ChatRequest(BaseModel):
 
 
 class Source(BaseModel):
+    index: int = 1  # citation number used inline in the answer, e.g. [2]
     source: str
     page: int | None = None
     snippet: str

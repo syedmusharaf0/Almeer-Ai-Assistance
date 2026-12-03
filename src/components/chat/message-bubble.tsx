@@ -68,12 +68,6 @@ export function MessageBubble({ message, t, activeCitation, onSelectCitation, on
           </div>
         )}
 
-        {message.noSourceFound && message.status === "complete" && (
-          <p className="mt-2 text-xs italic" style={{ color: "var(--text-tertiary)" }}>
-            {t.noSourceFound}
-          </p>
-        )}
-
         {message.sources && message.sources.length > 0 && message.status !== "streaming" && (
           <div className="mt-3">
             <p className="mb-1.5 text-xs font-medium" style={{ color: "var(--text-tertiary)" }}>
@@ -84,9 +78,9 @@ export function MessageBubble({ message, t, activeCitation, onSelectCitation, on
                 <SourceCard
                   key={s.id}
                   source={s}
-                  index={i + 1}
-                  active={activeCitation === i + 1}
-                  onSelect={() => onSelectCitation(message.id, i + 1)}
+                  index={s.citationIndex ?? i + 1}
+                  active={activeCitation === (s.citationIndex ?? i + 1)}
+                  onSelect={() => onSelectCitation(message.id, s.citationIndex ?? i + 1)}
                   t={t}
                 />
               ))}

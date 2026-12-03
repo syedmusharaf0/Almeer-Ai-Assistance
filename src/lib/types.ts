@@ -22,6 +22,7 @@ export type KnowledgeBase = {
 
 export type SourceDocument = {
   id: string;
+  citationIndex?: number;
   title: string;
   fileType: FileType;
   section?: string;

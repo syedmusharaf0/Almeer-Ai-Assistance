@@ -11,6 +11,7 @@ import type { ChatMessage, FileType, SourceDocument } from "@/lib/types";
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "") ?? "";
 
 type ApiSource = {
+  index?: number;
   source: string;
   page: number | null;
   snippet: string;
@@ -25,6 +26,7 @@ function fileTypeFromName(name: string): FileType {
 export function mapApiSourceToSourceDocument(source: ApiSource, index: number): SourceDocument {
   return {
     id: `${source.source}-${source.page ?? "na"}-${index}`,
+    citationIndex: index + 1,
     title: source.source,
     fileType: fileTypeFromName(source.source),
     page: source.page ?? undefined,
@@ -73,7 +75,7 @@ export async function sendMessage(
       onPartial(answer);
     }
     if (payload.sources) {
-      sources = payload.sources.map(mapApiSourceToSourceDocument);
+      sources = payload.sources.map((src) => mapApiSourceToSourceDocument(src, (src.index ?? 1) - 1));
     }
     if (payload.session_id) returnedSessionId = payload.session_id;
   };
@@ -99,7 +101,7 @@ export async function sendMessage(
     createdAt: new Date().toISOString(),
     status: "complete",
     sources,
-    noSourceFound: sources.length === 0,
+    noSourceFound: false,
   };
 
   return { message, sessionId: returnedSessionId };

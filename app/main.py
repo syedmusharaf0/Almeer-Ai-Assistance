@@ -6,6 +6,7 @@ LangSmith tracing is automatic when LANGSMITH_API_KEY is set.
 """
 import json
 import logging
+import re
 import secrets
 import uuid
 from contextlib import asynccontextmanager
@@ -108,15 +109,23 @@ async def verify_api_key(x_api_key: str | None = Header(default=None)) -> None:
         raise HTTPException(status_code=401, detail="Invalid or missing API key")
 
 
-def _sources(docs) -> list[Source]:
-    seen, out = set(), []
-    for d in docs or []:
-        key = (d.metadata.get("source"), d.metadata.get("page_number"))
-        if key in seen:
-            continue
-        seen.add(key)
+def _sources(docs, answer: str = "") -> list[Source]:
+    """Only the sources the answer actually cites ([1], [2], ...).
+
+    Greetings and general answers cite nothing, so they show no source
+    cards instead of five irrelevant knowledge-base pages.
+    """
+    cited = []
+    for match in re.findall(r"\[(\d+)\]", answer or ""):
+        n = int(match)
+        if 1 <= n <= len(docs or []) and n not in cited:
+            cited.append(n)
+    out = []
+    for n in cited:
+        d = docs[n - 1]
         out.append(
             Source(
+                index=n,
                 source=d.metadata.get("source", "unknown"),
                 page=d.metadata.get("page_number"),
                 snippet=d.page_content[:400].replace("\n", " "),
@@ -178,7 +187,7 @@ async def chat(req: ChatRequest, request: Request):
     return ChatResponse(
         answer=result["messages"][-1].content,
         session_id=session_id,
-        sources=_sources(result.get("documents")),
+        sources=_sources(result.get("documents"), result["messages"][-1].content),
     )
 
 
@@ -213,7 +222,7 @@ async def chat_stream(req: ChatRequest, request: Request):
                 raise RuntimeError("graph produced no state")
             if not streamed:  # e.g. extractive / no-context reply is not produced by the LLM
                 yield sse({"token": final_state["messages"][-1].content})
-            sources = [s.model_dump() for s in _sources(final_state.get("documents"))]
+            sources = [s.model_dump() for s in _sources(final_state.get("documents"), final_state["messages"][-1].content)]
             yield sse({"sources": sources, "session_id": session_id})
         except Exception:
             logger.exception("Streaming chat failed")
