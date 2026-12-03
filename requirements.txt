@@ -10,3 +10,4 @@ qdrant-client==1.15.1
 fastembed==0.9.1
 langsmith==0.16.6
 pypdf==7.2.0
+python-multipart==0.0.34

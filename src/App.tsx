@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ChatMessage, Conversation, KnowledgeBase, Language, ThemeMode } from "@/lib/types";
 import { strings } from "@/lib/strings";
-import { sendMessage } from "@/lib/api";
+import { sendMessage, uploadDocuments } from "@/lib/api";
 import { mockConversations } from "@/data/mock-conversations";
 import { mockMessages, mockMessagesArabic } from "@/data/mock-messages";
 import { mockDocuments as initialDocuments } from "@/data/mock-documents";
@@ -183,43 +183,46 @@ export default function App() {
     handleSend(priorUser.content);
   }
 
-  function handleUploadFiles(files: FileList) {
-    const newDocs: LibraryDocument[] = Array.from(files).map((f) => ({
+  async function handleUploadFiles(files: FileList) {
+    const fileArray = Array.from(files);
+    const newDocs: LibraryDocument[] = fileArray.map((f) => ({
       id: crypto.randomUUID(),
       title: f.name,
       fileType: (f.name.split(".").pop()?.toLowerCase() as LibraryDocument["fileType"]) ?? "pdf",
       sizeLabel: `${(f.size / 1024).toFixed(0)} KB`,
       owner: t.profile,
       status: "uploading",
-      progress: 5,
+      progress: 30,
       updatedAt: new Date().toISOString(),
     }));
     setDocuments((prev) => [...newDocs, ...prev]);
 
-    newDocs.forEach((doc) => simulateUploadProgress(doc.id));
-  }
-
-  function simulateUploadProgress(id: string) {
-    let progress = 5;
-    const interval = setInterval(() => {
-      progress += 15 + Math.random() * 20;
-      if (progress >= 100) {
-        clearInterval(interval);
+    // Real upload: backend extracts text, chunks, embeds and indexes into
+    // Qdrant, so chat answers from these files with citations.
+    for (const [index, file] of fileArray.entries()) {
+      const docId = newDocs[index].id;
+      setDocuments((prev) =>
+        prev.map((d) => (d.id === docId ? { ...d, status: "processing", progress: 70 } : d))
+      );
+      try {
+        const result = await uploadDocuments([file]);
+        const failed = result.errors.find((e) => e.name === file.name);
+        if (failed) throw new Error(failed.error);
         setDocuments((prev) =>
-          prev.map((d) => (d.id === id ? { ...d, status: "processing", progress: 100 } : d))
+          prev.map((d) => (d.id === docId ? { ...d, status: "indexed", progress: undefined } : d))
         );
-        setTimeout(() => {
-          setDocuments((prev) => prev.map((d) => (d.id === id ? { ...d, status: "indexed", progress: undefined } : d)));
-        }, 1600);
-      } else {
-        setDocuments((prev) => prev.map((d) => (d.id === id ? { ...d, progress } : d)));
+      } catch {
+        setDocuments((prev) =>
+          prev.map((d) => (d.id === docId ? { ...d, status: "failed", progress: undefined } : d))
+        );
       }
-    }, 450);
+    }
   }
 
   function handleRetryDocument(id: string) {
-    setDocuments((prev) => prev.map((d) => (d.id === id ? { ...d, status: "uploading", progress: 5 } : d)));
-    simulateUploadProgress(id);
+    // The original File object is gone after a failed upload; ask for it again
+    // by removing the failed entry so the user can re-select the file.
+    setDocuments((prev) => prev.filter((d) => d.id !== id));
   }
 
   function handleDeleteDocument(id: string) {

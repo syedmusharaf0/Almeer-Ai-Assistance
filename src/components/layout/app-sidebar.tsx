@@ -236,10 +236,7 @@ export function SidebarBody({
   return (
     <>
       <div className="flex items-center gap-2 px-4 pb-1 pt-4">
-        <LogoMark />
-        <span className="text-[15px] font-semibold tracking-tight" style={{ color: "var(--text-primary)" }}>
-          {t.productName}
-        </span>
+        <LogoMark wide />
         {showCollapse && onToggleCollapsed && (
           <button
             type="button"

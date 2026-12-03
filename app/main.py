@@ -11,7 +11,7 @@ import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
@@ -23,6 +23,7 @@ from app.config import get_settings
 from app.graph import build_graph
 from app.ingestion import find_pdfs, ingest, load_documents, split_documents
 from app.schemas import ChatRequest, ChatResponse, Source
+from app.uploads import ingest_upload
 from app.vectorstore import collection_size, get_vectorstore
 
 logger = logging.getLogger("almeer")
@@ -220,6 +221,32 @@ async def chat_stream(req: ChatRequest, request: Request):
         yield sse("[DONE]")
 
     return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+
+
+@app.post("/upload", dependencies=[Depends(verify_api_key)])
+async def upload(files: list[UploadFile] = File(...)):
+    """Index uploaded documents (PDF/TXT/MD/CSV/DOCX) into the knowledge base.
+
+    Chunks land in the same Qdrant collection, so chat can answer from the
+    uploaded file immediately, with citations to its name and page.
+    """
+    results, errors = [], []
+    for file in files:
+        data = await file.read()
+        try:
+            results.append(await run_in_threadpool(ingest_upload, file.filename or "upload", data))
+        except ValueError as exc:
+            errors.append({"name": file.filename, "error": str(exc)})
+        except Exception:
+            logger.exception("Upload failed for %s", file.filename)
+            errors.append({"name": file.filename, "error": "Failed to index this file."})
+    if not results and errors:
+        raise HTTPException(status_code=400, detail=errors[0]["error"])
+    return {
+        "documents": results,
+        "errors": errors,
+        "indexed_chunks": await run_in_threadpool(collection_size),
+    }
 
 
 # ---- Frontend (built React app in dist/) ----

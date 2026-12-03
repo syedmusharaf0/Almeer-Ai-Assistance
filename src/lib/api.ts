@@ -104,3 +104,27 @@ export async function sendMessage(
 
   return { message, sessionId: returnedSessionId };
 }
+
+export type UploadResult = {
+  documents: { name: string; pages: number; chunks: number }[];
+  errors: { name: string; error: string }[];
+  indexed_chunks: number;
+};
+
+/** Upload documents to the backend, which extracts, chunks and indexes them. */
+export async function uploadDocuments(files: File[]): Promise<UploadResult> {
+  const form = new FormData();
+  files.forEach((f) => form.append("files", f));
+  const response = await fetch(`${API_BASE_URL}/upload`, { method: "POST", body: form });
+  if (!response.ok) {
+    let detail = `Upload failed with status ${response.status}`;
+    try {
+      const payload = await response.json();
+      if (typeof payload?.detail === "string") detail = payload.detail;
+    } catch {
+      /* keep default message */
+    }
+    throw new Error(detail);
+  }
+  return (await response.json()) as UploadResult;
+}
