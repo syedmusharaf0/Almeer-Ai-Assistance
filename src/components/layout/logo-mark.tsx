@@ -1,4 +1,4 @@
-import { NEBRAS_LOGO_DARK_TEXT, NEBRAS_LOGO_MARK } from "@/lib/logo";
+import { NEBRAS_LOGO_MARK } from "@/lib/logo";
 
 /**
  * Official Nebras Company Ltd logo
@@ -9,14 +9,15 @@ export function LogoMark({ size = 28, wide = false }: { size?: number; wide?: bo
   if (wide) {
     return (
       <span
-        className="inline-flex items-center rounded-md px-2 py-1"
+        className="inline-flex items-center gap-2 rounded-md px-2 py-1"
         style={{ backgroundColor: "#ffffff" }}
       >
         <img
-          src={NEBRAS_LOGO_DARK_TEXT}
+          src={NEBRAS_LOGO_MARK}
           alt="Nebras Company Ltd"
-          style={{ height: 30, width: "auto", maxWidth: 190, objectFit: "contain" }}
+          style={{ height: 30, width: 30, objectFit: "contain" }}
         />
+        <span style={{ fontWeight: 700, fontSize: 16, color: "#111827" }}>Nebras</span>
       </span>
     );
   }

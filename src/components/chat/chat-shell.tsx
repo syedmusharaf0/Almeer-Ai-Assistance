@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { NEBRAS_LOGO_DARK_TEXT } from "@/lib/logo";
+import { NEBRAS_LOGO_MARK } from "@/lib/logo";
 import type { ChatMessage, KnowledgeBase, Language } from "@/lib/types";
 import type { Strings } from "@/lib/strings";
 import { ChatHeader } from "./chat-header";
@@ -62,9 +62,9 @@ export function ChatShell({
                 style={{ backgroundColor: "#ffffff" }}
               >
                 <img
-                  src={NEBRAS_LOGO_DARK_TEXT}
+                  src={NEBRAS_LOGO_MARK}
                   alt="Nebras Company Ltd"
-                  style={{ height: 44, width: "auto", maxWidth: 280, objectFit: "contain" }}
+                  style={{ height: 96, width: 96, objectFit: "contain" }}
                 />
               </div>
               <div>
