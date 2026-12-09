@@ -14,7 +14,7 @@ export const mockMessages: ChatMessage[] = [
     id: "welcome-assistant",
     role: "assistant",
     content:
-      "Nebras Company Ltd (شركة نبراس المحدودة) is a Saudi national expertise house based in Riyadh, on King Fahd Road. Its founders have more than 20 years of experience in contracting, operation, maintenance and cleaning in the Saudi market, serving clients in the public and private sectors [1].\n\nIts services include operation and maintenance, cleaning, manpower supply, contracting, smart homes, decor and paints. Ask me anything about Nebras's services — I answer from the knowledge base and cite my sources.",
+      "Nebras Company Ltd (شركة نبراس المحدودة) is a Saudi national expertise house based in Riyadh, on King Fahd Road. Its founders have more than 20 years of experience in contracting, operation, maintenance and cleaning in the Saudi market, serving clients in the public and private sectors.\n\nIts services include operation and maintenance, cleaning, manpower supply, contracting, smart homes, decor and paints. Ask me anything about Nebras's services — I answer from the knowledge base.",
     createdAt: now,
     status: "complete",
     sources: [
@@ -44,7 +44,7 @@ export const mockMessagesArabic: ChatMessage[] = [
     id: "welcome-assistant-ar",
     role: "assistant",
     content:
-      "شركة نبراس المحدودة هي بيت خبرة وطني سعودي مقرها الرياض، طريق الملك فهد. يمتلك المؤسسون خبرة تزيد عن 20 عاماً في المقاولات والتشغيل والصيانة والنظافة في السوق السعودي، ويخدمون عملاء في القطاعين العام والخاص [1].\n\nتشمل خدماتها التشغيل والصيانة، والنظافة، وتأجير العمالة، والمقاولات، والمنازل الذكية، والديكور، والدهانات. اسألني عن خدمات نبراس — أجيب من قاعدة المعرفة مع ذكر المصادر.",
+      "شركة نبراس المحدودة هي بيت خبرة وطني سعودي مقرها الرياض، طريق الملك فهد. يمتلك المؤسسون خبرة تزيد عن 20 عاماً في المقاولات والتشغيل والصيانة والنظافة في السوق السعودي، ويخدمون عملاء في القطاعين العام والخاص.\n\nتشمل خدماتها التشغيل والصيانة، والنظافة، وتأجير العمالة، والمقاولات، والمنازل الذكية، والديكور، والدهانات. اسألني عن خدمات نبراس — أجيب من قاعدة المعرفة.",
     createdAt: now,
     status: "complete",
     sources: [

@@ -1,13 +1,26 @@
-import { Menu, MoreHorizontal, Share2 } from "lucide-react";
+import { useState } from "react";
+import { Check, Menu, Share2 } from "lucide-react";
 import type { Strings } from "@/lib/strings";
 
 type ChatHeaderProps = {
   title: string;
   t: Strings;
   onOpenMobileNav: () => void;
+  onShare?: () => Promise<boolean>;
 };
 
-export function ChatHeader({ title, t, onOpenMobileNav }: ChatHeaderProps) {
+export function ChatHeader({ title, t, onOpenMobileNav, onShare }: ChatHeaderProps) {
+  const [shared, setShared] = useState(false);
+
+  async function handleShare() {
+    if (!onShare) return;
+    const ok = await onShare();
+    if (ok) {
+      setShared(true);
+      window.setTimeout(() => setShared(false), 2000);
+    }
+  }
+
   return (
     <header
       className="flex h-14 shrink-0 items-center justify-between border-b px-3 sm:px-5"
@@ -31,22 +44,14 @@ export function ChatHeader({ title, t, onOpenMobileNav }: ChatHeaderProps) {
       <div className="flex items-center gap-1">
         <button
           type="button"
-          aria-label={t.share}
-          title={t.share}
+          onClick={handleShare}
+          aria-label={shared ? t.shareCopied : t.share}
+          title={shared ? t.shareCopied : t.share}
           className="hidden h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition-colors hover:bg-(--bg-hover) sm:flex"
-          style={{ color: "var(--text-secondary)" }}
+          style={{ color: shared ? "var(--accent-strong)" : "var(--text-secondary)" }}
         >
-          <Share2 size={14} />
-          {t.share}
-        </button>
-        <button
-          type="button"
-          aria-label={t.moreActions}
-          title={t.moreActions}
-          className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-(--bg-hover)"
-          style={{ color: "var(--text-secondary)" }}
-        >
-          <MoreHorizontal size={16} />
+          {shared ? <Check size={14} /> : <Share2 size={14} />}
+          {shared ? t.shareCopied : t.share}
         </button>
       </div>
     </header>

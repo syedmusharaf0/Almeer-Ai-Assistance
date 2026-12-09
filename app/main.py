@@ -203,7 +203,10 @@ async def chat_stream(req: ChatRequest, request: Request):
 
     async def events():
         streamed, final_state = False, None
+        stage_sent = set()
         try:
+            # Real pipeline stages, emitted as the graph actually reaches them.
+            yield sse({"stage": 0})
             async for mode, payload in graph.astream(inputs, config=config, stream_mode=["messages", "values"]):
                 if mode == "messages":
                     chunk, meta = payload
@@ -213,13 +216,25 @@ async def chat_stream(req: ChatRequest, request: Request):
                         and isinstance(chunk.content, str)
                         and chunk.content
                     ):
+                        if 3 not in stage_sent:
+                            stage_sent.add(3)
+                            yield sse({"stage": 3})
                         streamed = True
                         yield sse({"token": chunk.content})
                 else:
                     final_state = payload
+                    if isinstance(payload, dict):
+                        if "standalone_question" in payload and 1 not in stage_sent:
+                            stage_sent.add(1)
+                            yield sse({"stage": 1})
+                        if "documents" in payload and 2 not in stage_sent:
+                            stage_sent.add(2)
+                            n = len(payload.get("documents") or [])
+                            yield sse({"stage": 2, "detail": f"{n} passages found"})
 
             if final_state is None:
                 raise RuntimeError("graph produced no state")
+            yield sse({"stage": 4})
             if not streamed:  # e.g. extractive / no-context reply is not produced by the LLM
                 yield sse({"token": final_state["messages"][-1].content})
             sources = [s.model_dump() for s in _sources(final_state.get("documents"), final_state["messages"][-1].content)]

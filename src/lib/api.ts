@@ -35,10 +35,13 @@ export function mapApiSourceToSourceDocument(source: ApiSource, index: number): 
   };
 }
 
+export type PipelineStage = { index: number; detail?: string };
+
 export async function sendMessage(
   question: string,
   sessionId: string | null,
-  onPartial: (partial: string) => void
+  onPartial: (partial: string) => void,
+  onStage?: (stage: PipelineStage) => void
 ): Promise<{ message: ChatMessage; sessionId: string | null }> {
   const response = await fetch(`${API_BASE_URL}/chat/stream`, {
     method: "POST",
@@ -63,13 +66,14 @@ export async function sendMessage(
     if (!line.startsWith("data:")) return;
     const data = line.slice("data:".length).trim();
     if (!data || data === "[DONE]") return;
-    let payload: { token?: string; sources?: ApiSource[]; session_id?: string; error?: string };
+    let payload: { token?: string; sources?: ApiSource[]; session_id?: string; error?: string; stage?: number; detail?: string };
     try {
       payload = JSON.parse(data);
     } catch {
       return;
     }
     if (payload.error) streamError = payload.error;
+    if (typeof payload.stage === "number") onStage?.({ index: payload.stage, detail: payload.detail });
     if (typeof payload.token === "string") {
       answer += payload.token;
       onPartial(answer);

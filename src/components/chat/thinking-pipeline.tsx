@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 import { Check, LoaderCircle } from "lucide-react";
 import type { Strings } from "@/lib/strings";
+import type { PipelineStage } from "@/lib/api";
 
 /**
  * Live view of what the assistant is doing in the background while an
- * answer is being generated: understand the question, search the vector
- * database, retrieve passages, generate the answer, structure it.
- * Steps advance on a timer (about 1.4s each); the last step stays active
- * until the answer arrives.
+ * answer is being generated. When the backend reports real stages
+ * (realStage), those drive the steps; otherwise a timer advances them
+ * as a fallback so the panel never sits still.
  */
 const STEP_MS = 1400;
 
-export function ThinkingPipeline({ t }: { t: Strings }) {
+export function ThinkingPipeline({ t, realStage }: { t: Strings; realStage?: PipelineStage | null }) {
   const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
@@ -21,7 +21,8 @@ export function ThinkingPipeline({ t }: { t: Strings }) {
   }, []);
 
   const steps = t.thinkingSteps;
-  const activeStep = Math.min(Math.floor(elapsed / STEP_MS), steps.length - 1);
+  const timerStep = Math.min(Math.floor(elapsed / STEP_MS), steps.length - 1);
+  const activeStep = realStage ? Math.min(realStage.index, steps.length - 1) : timerStep;
 
   return (
     <div
@@ -61,6 +62,9 @@ export function ThinkingPipeline({ t }: { t: Strings }) {
                 }}
               >
                 {label}
+                {active && realStage?.detail ? (
+                  <span style={{ color: "var(--text-tertiary)" }}> — {realStage.detail}</span>
+                ) : null}
               </span>
             </li>
           );

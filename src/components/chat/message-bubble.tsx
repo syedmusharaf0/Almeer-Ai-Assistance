@@ -4,14 +4,16 @@ import type { Strings } from "@/lib/strings";
 import { MarkdownLite } from "./markdown-lite";
 import { MessageActions } from "./message-actions";
 import { ThinkingPipeline } from "./thinking-pipeline";
+import type { PipelineStage } from "@/lib/api";
 
 type MessageBubbleProps = {
   message: ChatMessage;
   t: Strings;
   onRegenerate?: () => void;
+  realStage?: PipelineStage | null;
 };
 
-export function MessageBubble({ message, t, onRegenerate }: MessageBubbleProps) {
+export function MessageBubble({ message, t, onRegenerate, realStage }: MessageBubbleProps) {
   const isUser = message.role === "user";
 
   if (isUser) {
@@ -39,7 +41,7 @@ export function MessageBubble({ message, t, onRegenerate }: MessageBubbleProps) 
 
       <div className="min-w-0 max-w-[85%] flex-1">
         {message.status === "streaming" && message.content.length === 0 ? (
-          <ThinkingPipeline t={t} />
+          <ThinkingPipeline t={t} realStage={realStage} />
         ) : message.status === "error" ? (
           <div
             className="flex items-start gap-2 rounded-lg border px-3 py-2.5 text-sm"

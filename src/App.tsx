@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ChatMessage, Conversation, KnowledgeBase, Language, ThemeMode } from "@/lib/types";
 import { strings } from "@/lib/strings";
-import { sendMessage, uploadDocuments } from "@/lib/api";
+import { sendMessage, uploadDocuments, type PipelineStage } from "@/lib/api";
 import { mockConversations } from "@/data/mock-conversations";
 import { mockMessages, mockMessagesArabic } from "@/data/mock-messages";
 import { mockDocuments as initialDocuments } from "@/data/mock-documents";
@@ -33,6 +33,7 @@ export default function App() {
   const [documents, setDocuments] = useState<LibraryDocument[]>(initialDocuments);
   const [activeKnowledgeBase, setActiveKnowledgeBase] = useState(KNOWLEDGE_BASES[0].id);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [pipelineStage, setPipelineStage] = useState<PipelineStage | null>(null);
   const sessionIdRef = useRef<string | null>(null);
   const stopRef = useRef(false);
 
@@ -133,6 +134,7 @@ export default function App() {
     );
 
     setIsGenerating(true);
+    setPipelineStage(null);
     stopRef.current = false;
 
     try {
@@ -144,6 +146,8 @@ export default function App() {
             m.id === assistantId ? { ...m, content: partial, status: "streaming" } : m
           ),
         }));
+      }, (stage) => {
+        if (!stopRef.current) setPipelineStage(stage);
       });
       sessionIdRef.current = sessionId;
 
@@ -158,6 +162,31 @@ export default function App() {
       }));
     } finally {
       setIsGenerating(false);
+      setPipelineStage(null);
+    }
+  }
+
+  async function handleShare(): Promise<boolean> {
+    const msgs = activeMessages;
+    if (msgs.length === 0) return false;
+    const text = msgs
+      .map((m) => `${m.role === "user" ? "You" : "Nebras Assistant"}: ${m.content}`)
+      .join("\n\n");
+    const full = `${activeConversation?.title ?? t.conversationTitle}\n\n${text}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: activeConversation?.title ?? "Nebras Assistant", text: full });
+        return true;
+      }
+      await navigator.clipboard.writeText(full);
+      return true;
+    } catch {
+      try {
+        await navigator.clipboard.writeText(full);
+        return true;
+      } catch {
+        return false;
+      }
     }
   }
 
@@ -276,6 +305,8 @@ export default function App() {
           knowledgeBases={KNOWLEDGE_BASES}
           activeKnowledgeBase={activeKnowledgeBase}
           onKnowledgeBaseChange={setActiveKnowledgeBase}
+          pipelineStage={pipelineStage}
+          onShare={handleShare}
         />
       )}
 

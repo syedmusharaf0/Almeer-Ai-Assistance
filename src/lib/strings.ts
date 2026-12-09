@@ -24,8 +24,12 @@ const en = {
   share: "Share",
   welcomeTitle: "How can I help you today?",
   welcomeSubtitle:
-    "Ask about Nebras — services, industries, projects and company information. Every answer is grounded in the knowledge base with cited sources.",
+    "Ask about Nebras — services, industries, projects and company information. Every answer is grounded in the Nebras knowledge base.",
   thinkingTitle: "Working on your answer",
+  showAllQuestions: "Show all questions",
+  showFewerQuestions: "Show fewer questions",
+  shareCopied: "Conversation copied",
+  shareFailed: "Could not copy the conversation",
   thinkingSteps: [
     "Understanding your question",
     "Searching the vector database",
@@ -163,8 +167,12 @@ const ar: Strings = {
   share: "مشاركة",
   welcomeTitle: "كيف يمكنني مساعدتك اليوم؟",
   welcomeSubtitle:
-    "اسأل عن نبراس — الخدمات والقطاعات والمشاريع ومعلومات الشركة. كل إجابة موثقة من قاعدة المعرفة مع ذكر المصادر.",
+    "اسأل عن نبراس — الخدمات والقطاعات والمشاريع ومعلومات الشركة. كل إجابة موثقة من قاعدة معرفة نبراس.",
   thinkingTitle: "جارٍ العمل على إجابتك",
+  showAllQuestions: "عرض كل الأسئلة",
+  showFewerQuestions: "عرض أسئلة أقل",
+  shareCopied: "تم نسخ المحادثة",
+  shareFailed: "تعذّر نسخ المحادثة",
   thinkingSteps: [
     "فهم سؤالك",
     "البحث في قاعدة البيانات المتجهية",

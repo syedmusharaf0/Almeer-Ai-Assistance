@@ -5,6 +5,7 @@ import type { Strings } from "@/lib/strings";
 import { ChatHeader } from "./chat-header";
 import { MessageBubble } from "./message-bubble";
 import { SuggestedQuestions } from "./suggested-questions";
+import type { PipelineStage } from "@/lib/api";
 import { Composer } from "./composer";
 
 type ChatShellProps = {
@@ -16,6 +17,8 @@ type ChatShellProps = {
   onRegenerate: (messageId: string) => void;
   t: Strings;
   lang: Language; // kept for future language-aware views
+  pipelineStage?: PipelineStage | null;
+  onShare?: () => Promise<boolean>;
   onOpenMobileNav: () => void;
   knowledgeBases: KnowledgeBase[];
   activeKnowledgeBase: string;
@@ -30,6 +33,8 @@ export function ChatShell({
   onStop,
   onRegenerate,
   t,
+  pipelineStage,
+  onShare,
   onOpenMobileNav,
   knowledgeBases,
   activeKnowledgeBase,
@@ -44,7 +49,7 @@ export function ChatShell({
   return (
     <div className="flex h-full min-w-0 flex-1">
       <div className="flex h-full min-w-0 flex-1 flex-col">
-        <ChatHeader title={title} t={t} onOpenMobileNav={onOpenMobileNav} />
+        <ChatHeader title={title} t={t} onOpenMobileNav={onOpenMobileNav} onShare={onShare} />
 
         <div ref={scrollRef} className="flex-1 overflow-y-auto scroll-thin">
           {messages.length === 0 ? (
@@ -67,7 +72,7 @@ export function ChatShell({
                   {t.welcomeSubtitle}
                 </p>
               </div>
-              <SuggestedQuestions questions={t.suggested} onSelect={onSend} />
+              <SuggestedQuestions questions={t.suggested} onSelect={onSend} t={t} />
             </div>
           ) : (
             <div className="mx-auto max-w-3xl py-4">
@@ -77,6 +82,7 @@ export function ChatShell({
                   message={m}
                   t={t}
                   onRegenerate={m.role === "assistant" ? () => onRegenerate(m.id) : undefined}
+                  realStage={m.status === "streaming" && m.content.length === 0 ? pipelineStage : null}
                 />
               ))}
             </div>
