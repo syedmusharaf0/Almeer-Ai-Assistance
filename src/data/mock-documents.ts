@@ -2,11 +2,11 @@ import type { LibraryDocument } from "@/lib/types";
 
 export const mockDocuments: LibraryDocument[] = [
   {
-    id: "almeer-knowledge-base",
-    title: "AlMeer_Saudi_RAG_Knowledge_Base.pdf",
+    id: "nebras-knowledge-base",
+    title: "Nebras_Master_RAG_Corpus.pdf",
     fileType: "pdf",
     sizeLabel: "98 KB",
-    owner: "Almeer Team",
+    owner: "Nebras Team",
     status: "indexed",
     pageCount: 24,
     updatedAt: new Date().toISOString(),

@@ -37,7 +37,7 @@ export function DocumentLibrary({ documents, t, lang, onUploadFiles, onRetry, on
           {t.documentLibrary}
         </h1>
         <p className="mt-1 text-sm" style={{ color: "var(--text-secondary)" }}>
-          {t.activeKnowledgeBase}: <span style={{ color: "var(--text-primary)" }}>Almeer Knowledge Base</span>
+          {t.activeKnowledgeBase}: <span style={{ color: "var(--text-primary)" }}>Nebras Knowledge Base</span>
         </p>
       </div>
 

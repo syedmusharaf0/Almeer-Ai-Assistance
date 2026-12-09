@@ -13,7 +13,7 @@ import { SettingsView } from "@/components/layout/settings-view";
 import type { LibraryDocument } from "@/lib/types";
 
 const KNOWLEDGE_BASES: KnowledgeBase[] = [
-  { id: "kb-default", name: "Almeer Knowledge Base", documentCount: 1 },
+  { id: "kb-default", name: "Nebras Knowledge Base", documentCount: 1 },
 ];
 
 type ActiveCitation = { messageId: string; index: number } | null;

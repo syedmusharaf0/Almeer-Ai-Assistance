@@ -1,5 +1,5 @@
 ---
-title: Almeer Assistant
+title: Nebras Assistant
 emoji: 💬
 colorFrom: green
 colorTo: yellow
@@ -8,9 +8,9 @@ app_port: 7860
 pinned: false
 ---
 
-# Almeer Assistant — RAG Chatbot
+# Nebras Assistant — RAG Chatbot
 
-A professional RAG assistant for Almeer Saudi. The React frontend and the
+A professional RAG assistant for Nebras. The React frontend and the
 FastAPI backend run together in **one** Hugging Face Docker Space on port
 7860 — upload every file in this folder and it works.
 
@@ -30,7 +30,7 @@ LangSmith tracing: automatic when LANGSMITH_API_KEY is set
    - `GROQ_API_KEY` — required for AI-generated answers
      (free key: https://console.groq.com/keys)
    - `LANGSMITH_API_KEY` — optional, enables LangSmith tracing
-     (project name defaults to `almeer-rag-assistant`)
+     (project name defaults to `nebras-rag-assistant`)
 4. Wait for the build to finish, then open the Space. First start indexes
    the PDF in `data/` automatically (embedded Qdrant, no external database
    needed). Check `https://<your-space>.hf.space/health` — it should show
@@ -53,7 +53,7 @@ app/            FastAPI backend
   vectorstore.py Qdrant hybrid store (FastEmbed dense + BM25 sparse)
   config.py     settings from environment variables
   schemas.py    request/response models
-data/           AlMeer_Saudi_RAG_Knowledge_Base.pdf (the knowledge base)
+data/           Nebras_Master_RAG_Corpus.pdf (the knowledge base)
 Dockerfile      multi-stage: builds frontend, then runs backend on 7860
 requirements.txt pinned Python dependencies (no torch — FastEmbed/ONNX)
 ```

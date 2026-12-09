@@ -79,7 +79,7 @@ export function SettingsView({ t, theme, onThemeChange, language, onLanguageChan
               {t.knowledgeBase}
             </p>
             <p className="text-xs" style={{ color: "var(--text-tertiary)" }}>
-              Almeer Knowledge Base · Qdrant hybrid search
+              Nebras Knowledge Base · Qdrant hybrid search
             </p>
           </div>
           <span

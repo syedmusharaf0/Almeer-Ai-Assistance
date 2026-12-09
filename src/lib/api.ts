@@ -1,7 +1,7 @@
 import type { ChatMessage, FileType, SourceDocument } from "@/lib/types";
 
 /**
- * Chat client for the Almeer FastAPI backend.
+ * Chat client for the Nebras FastAPI backend.
  *
  * By default the frontend and backend are served from the same origin
  * (single Hugging Face Docker Space), so requests go to /chat/stream.

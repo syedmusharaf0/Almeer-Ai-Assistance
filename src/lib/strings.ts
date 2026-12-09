@@ -1,7 +1,7 @@
 import type { Language } from "@/lib/types";
 
 const en = {
-  productName: "Almeer Assistant",
+  productName: "Nebras Assistant",
   newChat: "New chat",
   searchConversations: "Search conversations",
   conversationTitle: "New conversation",
@@ -15,7 +15,7 @@ const en = {
   moreActions: "More actions",
   collapseSidebar: "Collapse sidebar",
   expandSidebar: "Expand sidebar",
-  profile: "Almeer Team",
+  profile: "Nebras Team",
   profileRole: "Knowledge assistant",
   theme: "Theme",
   light: "Light",
@@ -24,14 +24,14 @@ const en = {
   share: "Share",
   welcomeTitle: "How can I help you today?",
   welcomeSubtitle:
-    "Ask about Almeer Saudi — services, industries, projects and company information. Every answer is grounded in the knowledge base with cited sources.",
+    "Ask about Nebras — services, industries, projects and company information. Every answer is grounded in the knowledge base with cited sources.",
   suggested: [
-    "What services does Almeer Saudi offer?",
-    "When was Almeer Saudi established and where is it based?",
-    "Which industries does Almeer Saudi serve?",
-    "What EPC and maintenance capabilities does Almeer Saudi have?",
+    "What services does Nebras offer?",
+    "When was Nebras established and where is it based?",
+    "Which industries does Nebras serve?",
+    "What operation and maintenance services does Nebras offer?",
   ],
-  composerPlaceholder: "Ask a question about Almeer…",
+  composerPlaceholder: "Ask a question about Nebras…",
   attach: "Attach files",
   knowledgeBase: "Knowledge base",
   activeKnowledgeBase: "Active knowledge base",
@@ -79,7 +79,7 @@ const en = {
 export type Strings = typeof en;
 
 const ar: Strings = {
-  productName: "مساعد المير",
+  productName: "مساعد نبراس",
   newChat: "محادثة جديدة",
   searchConversations: "ابحث في المحادثات",
   conversationTitle: "محادثة جديدة",
@@ -93,7 +93,7 @@ const ar: Strings = {
   moreActions: "إجراءات إضافية",
   collapseSidebar: "طي الشريط الجانبي",
   expandSidebar: "توسيع الشريط الجانبي",
-  profile: "فريق المير",
+  profile: "فريق نبراس",
   profileRole: "مساعد المعرفة",
   theme: "المظهر",
   light: "فاتح",
@@ -102,14 +102,14 @@ const ar: Strings = {
   share: "مشاركة",
   welcomeTitle: "كيف يمكنني مساعدتك اليوم؟",
   welcomeSubtitle:
-    "اسأل عن المير السعودية — الخدمات والقطاعات والمشاريع ومعلومات الشركة. كل إجابة موثقة من قاعدة المعرفة مع ذكر المصادر.",
+    "اسأل عن نبراس — الخدمات والقطاعات والمشاريع ومعلومات الشركة. كل إجابة موثقة من قاعدة المعرفة مع ذكر المصادر.",
   suggested: [
-    "ما الخدمات التي تقدمها المير السعودية؟",
-    "متى تأسست المير السعودية وأين يقع مقرها؟",
-    "ما القطاعات التي تخدمها المير السعودية؟",
-    "ما قدرات المير السعودية في EPC والصيانة؟",
+    "ما الخدمات التي تقدمها نبراس؟",
+    "متى تأسست نبراس وأين يقع مقرها؟",
+    "ما القطاعات التي تخدمها نبراس؟",
+    "ما خدمات التشغيل والصيانة التي تقدمها نبراس؟",
   ],
-  composerPlaceholder: "اطرح سؤالاً عن المير…",
+  composerPlaceholder: "اطرح سؤالاً عن نبراس…",
   attach: "إرفاق ملفات",
   knowledgeBase: "قاعدة المعرفة",
   activeKnowledgeBase: "قاعدة المعرفة النشطة",

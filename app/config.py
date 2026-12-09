@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     # ---- LangSmith (tracing) ----
     # Tracing turns on automatically when LANGSMITH_API_KEY is set.
     langsmith_api_key: str | None = None
-    langsmith_project: str = "almeer-rag-assistant"
+    langsmith_project: str = "nebras-rag-assistant"
     langsmith_endpoint: str = "https://api.smith.langchain.com"
 
     # ---- Qdrant ----
@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     qdrant_url: str | None = None
     qdrant_api_key: str | None = None
     qdrant_path: str = "./qdrant_data"
-    qdrant_collection: str = "almeer_kb"
+    qdrant_collection: str = "nebras_kb"
     dense_vector_name: str = "dense"
     sparse_vector_name: str = "sparse"
 
@@ -43,7 +43,7 @@ class Settings(BaseSettings):
 
     # ---- Ingestion ----
     data_dir: str = "data"
-    pdf_filename: str = "AlMeer_Saudi_RAG_Knowledge_Base.pdf"
+    pdf_filename: str = "Nebras_Master_RAG_Corpus.pdf"
     chunk_size: int = 1000
     chunk_overlap: int = 150
     auto_ingest: bool = True  # ingest at startup if the collection is empty

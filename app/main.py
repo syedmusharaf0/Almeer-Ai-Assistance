@@ -1,4 +1,4 @@
-"""FastAPI service for the Almeer RAG assistant.
+"""FastAPI service for the Nebras RAG assistant.
 
 Serves the built React frontend (dist/) and the chat API from the same
 origin on port 7860, which is what a Hugging Face Docker Space expects.
@@ -27,7 +27,7 @@ from app.schemas import ChatRequest, ChatResponse, Source
 from app.uploads import ingest_upload
 from app.vectorstore import collection_size, get_vectorstore
 
-logger = logging.getLogger("almeer")
+logger = logging.getLogger("nebras")
 
 DIST_DIR = Path(__file__).resolve().parent.parent / "dist"
 
@@ -82,7 +82,7 @@ async def lifespan(app: FastAPI):
         parts = await run_in_threadpool(_startup)
         # MemorySaver keeps chat memory in-process.
         app.state.graph = build_graph(parts["retriever"], create_llm(), MemorySaver())
-        logger.info("Almeer RAG assistant ready")
+        logger.info("Nebras RAG assistant ready")
     except Exception as exc:  # never crash the Space: UI + /health must still load
         logger.exception("Startup failed; serving UI in degraded mode")
         app.state.startup_error = str(exc)
@@ -90,7 +90,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Almeer RAG Assistant",
+    title="Nebras RAG Assistant",
     description="Hybrid-search RAG (Qdrant) orchestrated with LangGraph, answered by Groq, traced with LangSmith.",
     version="1.0.0",
     lifespan=lifespan,
@@ -139,8 +139,8 @@ def _run_args(req: ChatRequest) -> tuple[dict, dict, str]:
     inputs = {"messages": [HumanMessage(content=req.question)]}
     config = {
         "configurable": {"thread_id": session_id},
-        "run_name": "almeer-rag-chat",
-        "tags": ["almeer", "rag"],
+        "run_name": "nebras-rag-chat",
+        "tags": ["nebras", "rag"],
         "metadata": {"session_id": session_id},
     }
     return inputs, config, session_id
@@ -271,4 +271,4 @@ async def serve_frontend(full_path: str):
     index = DIST_DIR / "index.html"
     if index.is_file():
         return FileResponse(index)
-    return {"service": "Almeer RAG Assistant", "docs": "/docs", "health": "/health"}
+    return {"service": "Nebras RAG Assistant", "docs": "/docs", "health": "/health"}
