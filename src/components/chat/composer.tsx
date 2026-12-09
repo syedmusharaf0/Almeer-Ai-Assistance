@@ -3,7 +3,7 @@ import { ArrowUp, Paperclip, Square, X } from "lucide-react";
 import type { Strings } from "@/lib/strings";
 import type { KnowledgeBase } from "@/lib/types";
 
-type Attachment = { id: string; name: string };
+type Attachment = { id: string; name: string; file: File; status: "uploading" | "indexed" | "failed"; error?: string };
 
 type ComposerProps = {
   t: Strings;
@@ -13,6 +13,7 @@ type ComposerProps = {
   knowledgeBases: KnowledgeBase[];
   activeKnowledgeBase: string;
   onKnowledgeBaseChange: (id: string) => void;
+  onUploadFiles?: (files: File[]) => Promise<{ name: string; ok: boolean; error?: string }[]>;
 };
 
 const MAX_CHARS = 2000;
@@ -25,6 +26,7 @@ export function Composer({
   knowledgeBases,
   activeKnowledgeBase,
   onKnowledgeBaseChange,
+  onUploadFiles,
 }: ComposerProps) {
   const [value, setValue] = useState("");
   const [attachments, setAttachments] = useState<Attachment[]>([]);
@@ -45,10 +47,23 @@ export function Composer({
     }
   }
 
-  function handleFiles(files: FileList | null) {
-    if (!files) return;
-    const next = Array.from(files).map((f) => ({ id: crypto.randomUUID(), name: f.name }));
+  async function handleFiles(files: FileList | null) {
+    if (!files || files.length === 0) return;
+    const picked = Array.from(files);
+    const next: Attachment[] = picked.map((f) => ({ id: crypto.randomUUID(), name: f.name, file: f, status: "uploading" }));
     setAttachments((prev) => [...prev, ...next]);
+    if (!onUploadFiles) {
+      setAttachments((prev) => prev.map((a) => (next.some((n) => n.id === a.id) ? { ...a, status: "failed", error: "Upload is not available" } : a)));
+      return;
+    }
+    const results = await onUploadFiles(picked);
+    setAttachments((prev) =>
+      prev.map((a) => {
+        const r = results.find((x) => x.name === a.name);
+        if (!r) return a;
+        return r.ok ? { ...a, status: "indexed" } : { ...a, status: "failed", error: r.error };
+      })
+    );
   }
 
   return (
@@ -64,8 +79,12 @@ export function Composer({
                 key={a.id}
                 className="flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs"
                 style={{ borderColor: "var(--border-default)", color: "var(--text-secondary)" }}
+                title={a.error ?? undefined}
               >
                 {a.name}
+                <span style={{ color: a.status === "failed" ? "var(--danger)" : "var(--accent-strong)" }}>
+                  {a.status === "uploading" ? "…" : a.status === "indexed" ? "✓" : "✕"}
+                </span>
                 <button
                   type="button"
                   aria-label={`Remove ${a.name}`}
@@ -101,8 +120,12 @@ export function Composer({
               ref={fileInputRef}
               type="file"
               multiple
+              accept=".pdf,.txt,.md,.csv,.docx,.html,.htm"
               className="hidden"
-              onChange={(e) => handleFiles(e.target.files)}
+              onChange={(e) => {
+                void handleFiles(e.target.files);
+                e.target.value = "";
+              }}
             />
             <button
               type="button"

@@ -125,7 +125,7 @@ const en = {
   badResponse: "Bad response",
   uploadTitle: "Drag and drop files here, or",
   browseFiles: "browse files",
-  supportedTypes: "Supported: PDF, DOCX, TXT, MD, CSV",
+  supportedTypes: "Supported: PDF, DOCX, TXT, MD, CSV, HTML",
   searchDocuments: "Search documents",
   allStatuses: "All",
   status: {
@@ -215,7 +215,7 @@ const ar: Strings = {
   badResponse: "إجابة غير جيدة",
   uploadTitle: "اسحب الملفات وأفلتها هنا، أو",
   browseFiles: "تصفح الملفات",
-  supportedTypes: "المدعوم: PDF وDOCX وTXT وMD وCSV",
+  supportedTypes: "المدعوم: PDF وDOCX وTXT وMD وCSV وHTML",
   searchDocuments: "ابحث في المستندات",
   allStatuses: "الكل",
   status: {

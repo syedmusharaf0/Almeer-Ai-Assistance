@@ -110,11 +110,11 @@ def ingest(recreate: bool = False) -> int:
     ensure_collection(recreate=recreate)
     store = get_vectorstore()
     # Small batches: embedding all chunks at once OOM-kills 512 MB hosts (Render free).
-    for i in range(0, len(chunks), 8):
-        batch = chunks[i : i + 8]
+    for i in range(0, len(chunks), 4):
+        batch = chunks[i : i + 4]
         store.add_documents(batch, ids=[_chunk_id(c) for c in batch])
         gc.collect()
-        logger.info("Ingested %d/%d chunks", min(i + 8, len(chunks)), len(chunks))
+        logger.info("Ingested %d/%d chunks", min(i + 4, len(chunks)), len(chunks))
     logger.info("Ingested %d chunks into '%s'", len(chunks), get_settings().qdrant_collection)
     return len(chunks)
 

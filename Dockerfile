@@ -21,7 +21,8 @@ ENV HOME=/home/user \
     OPENBLAS_NUM_THREADS=1 \
     MKL_NUM_THREADS=1 \
     TOKENIZERS_PARALLELISM=false \
-    MALLOC_ARENA_MAX=2
+    MALLOC_ARENA_MAX=2 \
+    ORT_ENABLE_CPU_MEM_ARENA=0
 WORKDIR /home/user/app
 
 COPY requirements.txt .
@@ -30,7 +31,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Pre-download embedding models into the image so first startup is fast
 # and never depends on a runtime download succeeding.
-RUN python -c "from fastembed import TextEmbedding, SparseTextEmbedding; TextEmbedding(model_name='BAAI/bge-small-en-v1.5'); SparseTextEmbedding(model_name='Qdrant/bm25'); print('embedding models ready')"
+RUN python -c "from fastembed import TextEmbedding, SparseTextEmbedding; TextEmbedding(model_name='BAAI/bge-micro-v2'); SparseTextEmbedding(model_name='Qdrant/bm25'); print('embedding models ready')"
 
 COPY --chown=user app ./app
 COPY --chown=user data ./data

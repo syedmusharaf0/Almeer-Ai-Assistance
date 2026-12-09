@@ -33,12 +33,12 @@ class Settings(BaseSettings):
     qdrant_url: str | None = None
     qdrant_api_key: str | None = None
     qdrant_path: str = "./qdrant_data"
-    qdrant_collection: str = "nebras_kb_v2"
+    qdrant_collection: str = "nebras_only"
     dense_vector_name: str = "dense"
     sparse_vector_name: str = "sparse"
 
     # ---- Embeddings (FastEmbed / ONNX, CPU, no torch) ----
-    dense_model: str = "BAAI/bge-small-en-v1.5"  # use BAAI/bge-m3 if the PDF is Arabic / bilingual
+    dense_model: str = "BAAI/bge-micro-v2"  # 17M params, dim 384 like bge-small, ~half the RAM; use BAAI/bge-m3 if the PDF is Arabic / bilingual
     sparse_model: str = "Qdrant/bm25"
 
     # ---- Ingestion ----

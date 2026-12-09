@@ -26,7 +26,7 @@ class FastEmbedDense(Embeddings):
         self._model = TextEmbedding(model_name=model_name, threads=1)
 
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
-        return [vector.tolist() for vector in self._model.embed(texts, batch_size=8)]
+        return [vector.tolist() for vector in self._model.embed(texts, batch_size=4)]
 
     def embed_query(self, text: str) -> list[float]:
         return next(iter(self._model.embed([text]))).tolist()
@@ -52,7 +52,7 @@ def get_dense_embeddings() -> FastEmbedDense:
 def get_sparse_embeddings():
     s = get_settings()
     logger.info("Loading sparse model %s", s.sparse_model)
-    return FastEmbedSparse(model_name=s.sparse_model, batch_size=8, threads=1)
+    return FastEmbedSparse(model_name=s.sparse_model, batch_size=4, threads=1)
 
 
 def ensure_collection(recreate: bool = False) -> None:

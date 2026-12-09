@@ -12,6 +12,8 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
 
+from html.parser import HTMLParser
+
 from langchain_core.documents import Document
 from pypdf import PdfReader
 
@@ -20,8 +22,32 @@ from app.vectorstore import ensure_collection, get_vectorstore
 
 logger = logging.getLogger(__name__)
 
-SUPPORTED = {".pdf", ".txt", ".md", ".csv", ".docx"}
+SUPPORTED = {".pdf", ".txt", ".md", ".csv", ".docx", ".html", ".htm"}
 MAX_FILE_BYTES = 10 * 1024 * 1024  # 10 MB per file
+
+
+class _HtmlText(HTMLParser):
+    """Strip tags, scripts and styles; keep visible text only."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.parts: list[str] = []
+        self._skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self._skip += 1
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self._skip:
+            self._skip -= 1
+
+    def handle_data(self, data):
+        if not self._skip and data.strip():
+            self.parts.append(data.strip())
+
+    def text(self) -> str:
+        return "\n".join(self.parts)
 
 
 def _docx_text(data: bytes) -> str:
@@ -42,7 +68,7 @@ def extract_documents(filename: str, data: bytes) -> list[Document]:
     ext = Path(filename).suffix.lower()
     if ext not in SUPPORTED:
         raise ValueError(
-            f"Unsupported file type '{ext or filename}'. Supported: PDF, TXT, MD, CSV, DOCX."
+            f"Unsupported file type '{ext or filename}'. Supported: PDF, TXT, MD, CSV, DOCX, HTML."
         )
     if len(data) > MAX_FILE_BYTES:
         raise ValueError(f"'{filename}' is larger than 10 MB.")
@@ -59,6 +85,17 @@ def extract_documents(filename: str, data: bytes) -> list[Document]:
                         metadata={"source": filename, "page_number": index + 1, "uploaded": True},
                     )
                 )
+    elif ext in (".html", ".htm"):
+        parser = _HtmlText()
+        parser.feed(data.decode("utf-8", errors="replace"))
+        text = _clean(parser.text())
+        if text:
+            docs.append(
+                Document(
+                    page_content=text,
+                    metadata={"source": filename, "page_number": 1, "uploaded": True},
+                )
+            )
     elif ext == ".docx":
         text = _clean(_docx_text(data))
         if text:
@@ -98,8 +135,8 @@ def ingest_upload(filename: str, data: bytes) -> dict:
     ensure_collection()
     store = get_vectorstore()
     # Small batches: same 512 MB host protection as startup ingestion.
-    for i in range(0, len(chunks), 8):
-        batch = chunks[i : i + 8]
+    for i in range(0, len(chunks), 4):
+        batch = chunks[i : i + 4]
         store.add_documents(batch, ids=[_upload_chunk_id(c) for c in batch])
         gc.collect()
     logger.info("Uploaded '%s': %d pages -> %d chunks indexed", filename, len(docs), len(chunks))

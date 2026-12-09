@@ -208,8 +208,11 @@ export default function App() {
     handleSend(priorUser.content);
   }
 
-  async function handleUploadFiles(files: FileList) {
+  async function handleUploadFiles(
+    files: File[] | FileList
+  ): Promise<{ name: string; ok: boolean; error?: string }[]> {
     const fileArray = Array.from(files);
+    const results: { name: string; ok: boolean; error?: string }[] = [];
     const newDocs: LibraryDocument[] = fileArray.map((f) => ({
       id: crypto.randomUUID(),
       title: f.name,
@@ -233,15 +236,18 @@ export default function App() {
         const result = await uploadDocuments([file]);
         const failed = result.errors.find((e) => e.name === file.name);
         if (failed) throw new Error(failed.error);
+        results.push({ name: file.name, ok: true });
         setDocuments((prev) =>
           prev.map((d) => (d.id === docId ? { ...d, status: "indexed", progress: undefined } : d))
         );
-      } catch {
+      } catch (e) {
+        results.push({ name: file.name, ok: false, error: e instanceof Error ? e.message : "Upload failed" });
         setDocuments((prev) =>
           prev.map((d) => (d.id === docId ? { ...d, status: "failed", progress: undefined } : d))
         );
       }
     }
+    return results;
   }
 
   function handleRetryDocument(id: string) {
@@ -307,6 +313,7 @@ export default function App() {
           onKnowledgeBaseChange={setActiveKnowledgeBase}
           pipelineStage={pipelineStage}
           onShare={handleShare}
+          onUploadFiles={handleUploadFiles}
         />
       )}
 

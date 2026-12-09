@@ -15,7 +15,7 @@ FastAPI backend run together in **one** Hugging Face Docker Space on port
 7860 — upload every file in this folder and it works.
 
 ```
-PDF -> pypdf -> recursive chunks -> Qdrant (dense bge-small + sparse BM25, RRF)
+PDF -> pypdf -> recursive chunks -> Qdrant (dense bge-micro-v2 + sparse BM25, RRF)
 question -> LangGraph (rewrite -> retrieve -> generate) -> Groq answer + cited sources
 LangSmith tracing: automatic when LANGSMITH_API_KEY is set
 ```

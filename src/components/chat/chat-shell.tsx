@@ -19,6 +19,7 @@ type ChatShellProps = {
   lang: Language; // kept for future language-aware views
   pipelineStage?: PipelineStage | null;
   onShare?: () => Promise<boolean>;
+  onUploadFiles?: (files: File[]) => Promise<{ name: string; ok: boolean; error?: string }[]>;
   onOpenMobileNav: () => void;
   knowledgeBases: KnowledgeBase[];
   activeKnowledgeBase: string;
@@ -35,6 +36,7 @@ export function ChatShell({
   t,
   pipelineStage,
   onShare,
+  onUploadFiles,
   onOpenMobileNav,
   knowledgeBases,
   activeKnowledgeBase,
@@ -97,6 +99,7 @@ export function ChatShell({
           knowledgeBases={knowledgeBases}
           activeKnowledgeBase={activeKnowledgeBase}
           onKnowledgeBaseChange={onKnowledgeBaseChange}
+          onUploadFiles={onUploadFiles}
         />
       </div>
 
