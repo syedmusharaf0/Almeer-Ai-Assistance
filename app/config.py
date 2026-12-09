@@ -20,6 +20,12 @@ class Settings(BaseSettings):
     llm_temperature: float = 0.1
     llm_max_tokens: int = 1024
 
+    # ---- Gemini Live (voice talk mode) ----
+    # Ephemeral voice tokens are minted server-side from this key; the raw key
+    # never reaches the browser. Set GEMINI_API_KEY in Render -> Environment.
+    gemini_api_key: str | None = None
+    gemini_live_model: str = "gemini-4-live"
+
     # ---- LangSmith (tracing) ----
     # Tracing turns on automatically when LANGSMITH_API_KEY is set.
     langsmith_api_key: str | None = None

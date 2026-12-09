@@ -3,6 +3,7 @@ import { NEBRAS_LOGO_MARK } from "@/lib/logo";
 import type { ChatMessage, KnowledgeBase, Language } from "@/lib/types";
 import type { Strings } from "@/lib/strings";
 import { ChatHeader } from "./chat-header";
+import { VoiceMode } from "./voice-mode";
 import { MessageBubble } from "./message-bubble";
 import { SuggestedQuestions } from "./suggested-questions";
 import type { PipelineStage } from "@/lib/api";
@@ -19,6 +20,9 @@ type ChatShellProps = {
   lang: Language; // kept for future language-aware views
   pipelineStage?: PipelineStage | null;
   onShare?: () => Promise<boolean>;
+  onOpenVoice?: () => void;
+  voiceOpen?: boolean;
+  onCloseVoice?: () => void;
   onUploadFiles?: (files: File[]) => Promise<{ name: string; ok: boolean; error?: string }[]>;
   onOpenMobileNav: () => void;
   knowledgeBases: KnowledgeBase[];
@@ -37,6 +41,9 @@ export function ChatShell({
   lang,
   pipelineStage,
   onShare,
+  onOpenVoice,
+  voiceOpen,
+  onCloseVoice,
   onUploadFiles,
   onOpenMobileNav,
   knowledgeBases,
@@ -102,7 +109,11 @@ export function ChatShell({
           onKnowledgeBaseChange={onKnowledgeBaseChange}
           onUploadFiles={onUploadFiles}
           lang={lang}
+          onOpenVoice={onOpenVoice}
         />
+        {voiceOpen && onCloseVoice && (
+          <VoiceMode open={voiceOpen} onClose={onCloseVoice} lang={lang} t={t} />
+        )}
       </div>
 
 

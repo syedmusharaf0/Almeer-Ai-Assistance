@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, Mic, Paperclip, Square, X } from "lucide-react";
+import { ArrowUp, Mic, Paperclip, Phone, Square, X } from "lucide-react";
 import type { Strings } from "@/lib/strings";
 import type { KnowledgeBase, Language } from "@/lib/types";
 
@@ -15,6 +15,7 @@ type ComposerProps = {
   onKnowledgeBaseChange: (id: string) => void;
   onUploadFiles?: (files: File[]) => Promise<{ name: string; ok: boolean; error?: string }[]>;
   lang: Language;
+  onOpenVoice?: () => void;
 };
 
 const MAX_CHARS = 2000;
@@ -29,6 +30,7 @@ export function Composer({
   onKnowledgeBaseChange,
   onUploadFiles,
   lang,
+  onOpenVoice,
 }: ComposerProps) {
   const [value, setValue] = useState("");
   const [attachments, setAttachments] = useState<Attachment[]>([]);
@@ -197,6 +199,19 @@ export function Composer({
             >
               <Paperclip size={16} />
             </button>
+
+            {onOpenVoice && (
+              <button
+                type="button"
+                aria-label={t.voiceTalk}
+                title={t.voiceTalk}
+                onClick={onOpenVoice}
+                className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-(--bg-hover)"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                <Phone size={16} />
+              </button>
+            )}
 
             {voiceSupported && (
               <button

@@ -25,6 +25,7 @@ from app.graph import build_graph
 from app.ingestion import find_pdfs, ingest, load_documents, split_documents
 from app.schemas import ChatRequest, ChatResponse, Source
 from app.uploads import ingest_upload
+from app.voice import mint_voice_token
 from app.vectorstore import collection_size, get_vectorstore
 
 logger = logging.getLogger("nebras")
@@ -276,6 +277,12 @@ async def upload(files: list[UploadFile] = File(...)):
 # ---- Frontend (built React app in dist/) ----
 if (DIST_DIR / "assets").is_dir():
     app.mount("/assets", StaticFiles(directory=DIST_DIR / "assets"), name="assets")
+
+
+@app.get("/voice-token")
+async def voice_token():
+    """Mint a short-lived Gemini Live token for the browser voice mode."""
+    return mint_voice_token()
 
 
 @app.get("/{full_path:path}", include_in_schema=False)

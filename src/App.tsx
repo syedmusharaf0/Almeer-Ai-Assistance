@@ -23,6 +23,7 @@ export default function App() {
   const [view, setView] = useState<AppView>("chat");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [voiceOpen, setVoiceOpen] = useState(false);
 
   const [conversations, setConversations] = useState<Conversation[]>(mockConversations);
   const [activeConversationId, setActiveConversationId] = useState<string | null>(mockConversations[0]?.id ?? null);
@@ -314,6 +315,9 @@ export default function App() {
           pipelineStage={pipelineStage}
           onShare={handleShare}
           onUploadFiles={handleUploadFiles}
+          onOpenVoice={() => setVoiceOpen(true)}
+          voiceOpen={voiceOpen}
+          onCloseVoice={() => setVoiceOpen(false)}
         />
       )}
 
