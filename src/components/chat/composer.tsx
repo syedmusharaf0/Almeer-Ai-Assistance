@@ -1,7 +1,7 @@
-import { useRef, useState } from "react";
-import { ArrowUp, Paperclip, Square, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUp, Mic, Paperclip, Square, X } from "lucide-react";
 import type { Strings } from "@/lib/strings";
-import type { KnowledgeBase } from "@/lib/types";
+import type { KnowledgeBase, Language } from "@/lib/types";
 
 type Attachment = { id: string; name: string; file: File; status: "uploading" | "indexed" | "failed"; error?: string };
 
@@ -14,6 +14,7 @@ type ComposerProps = {
   activeKnowledgeBase: string;
   onKnowledgeBaseChange: (id: string) => void;
   onUploadFiles?: (files: File[]) => Promise<{ name: string; ok: boolean; error?: string }[]>;
+  lang: Language;
 };
 
 const MAX_CHARS = 2000;
@@ -27,10 +28,63 @@ export function Composer({
   activeKnowledgeBase,
   onKnowledgeBaseChange,
   onUploadFiles,
+  lang,
 }: ComposerProps) {
   const [value, setValue] = useState("");
   const [attachments, setAttachments] = useState<Attachment[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // ---- Voice input (Web Speech API: free, built into Chrome/Edge, no key) ----
+  const recognitionRef = useRef<any>(null);
+  const [listening, setListening] = useState(false);
+  const [voiceSupported, setVoiceSupported] = useState(false);
+  const baseTextRef = useRef("");
+
+  useEffect(() => {
+    const w = window as unknown as Record<string, unknown>;
+    const Ctor = (w.SpeechRecognition ?? w.webkitSpeechRecognition) as (new () => any) | undefined;
+    setVoiceSupported(Boolean(Ctor));
+    return () => {
+      try { recognitionRef.current?.stop(); } catch { /* already stopped */ }
+    };
+  }, []);
+
+  function toggleVoice() {
+    const w = window as unknown as Record<string, unknown>;
+    const Ctor = (w.SpeechRecognition ?? w.webkitSpeechRecognition) as (new () => any) | undefined;
+    if (!Ctor) return;
+    if (listening) {
+      try { recognitionRef.current?.stop(); } catch { /* already stopped */ }
+      setListening(false);
+      return;
+    }
+    const rec = new Ctor();
+    rec.lang = lang === "ar" ? "ar-SA" : "en-US";
+    rec.interimResults = true;
+    rec.continuous = false;
+    baseTextRef.current = value;
+    rec.onresult = (event: any) => {
+      let interim = "";
+      let finalText = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript as string;
+        if (event.results[i].isFinal) finalText += transcript;
+        else interim += transcript;
+      }
+      const base = baseTextRef.current ? `${baseTextRef.current} ` : "";
+      setValue((base + finalText + interim).slice(0, MAX_CHARS));
+      if (finalText) baseTextRef.current = (base + finalText).trim();
+    };
+    rec.onend = () => setListening(false);
+    rec.onerror = () => setListening(false);
+    recognitionRef.current = rec;
+    try {
+      rec.start();
+      setListening(true);
+    } catch {
+      setListening(false);
+    }
+  }
 
   function handleSubmit() {
     const trimmed = value.trim();
@@ -114,6 +168,12 @@ export function Composer({
           }}
         />
 
+        {listening && (
+          <p className="px-2 text-xs" style={{ color: "#c0392b" }}>
+            {t.listening}
+          </p>
+        )}
+
         <div className="flex items-center justify-between px-1 pb-0.5">
           <div className="flex items-center gap-1">
             <input
@@ -137,6 +197,19 @@ export function Composer({
             >
               <Paperclip size={16} />
             </button>
+
+            {voiceSupported && (
+              <button
+                type="button"
+                aria-label={listening ? t.listening : t.voiceInput}
+                title={listening ? t.listening : t.voiceInput}
+                onClick={toggleVoice}
+                className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-(--bg-hover)"
+                style={{ color: listening ? "#c0392b" : "var(--text-secondary)" }}
+              >
+                <Mic size={16} />
+              </button>
+            )}
 
             <select
               value={activeKnowledgeBase}

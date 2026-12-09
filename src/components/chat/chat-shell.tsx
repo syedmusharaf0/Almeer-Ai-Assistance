@@ -34,6 +34,7 @@ export function ChatShell({
   onStop,
   onRegenerate,
   t,
+  lang,
   pipelineStage,
   onShare,
   onUploadFiles,
@@ -100,6 +101,7 @@ export function ChatShell({
           activeKnowledgeBase={activeKnowledgeBase}
           onKnowledgeBaseChange={onKnowledgeBaseChange}
           onUploadFiles={onUploadFiles}
+          lang={lang}
         />
       </div>
 
