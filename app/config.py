@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     sparse_vector_name: str = "sparse"
 
     # ---- Embeddings (FastEmbed / ONNX, CPU, no torch) ----
-    dense_model: str = "sentence-transformers/all-MiniLM-L6-v2"  # 17M params, dim 384 like bge-small, ~half the RAM; use BAAI/bge-m3 if the PDF is Arabic / bilingual
+    dense_model: str = "sentence-transformers/all-MiniLM-L6-v2"  # 22M params, dim 384, smaller than bge-small; use BAAI/bge-m3 if the PDF is Arabic / bilingual
     sparse_model: str = "Qdrant/bm25"
 
     # ---- Ingestion ----
