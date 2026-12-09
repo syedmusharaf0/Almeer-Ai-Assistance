@@ -16,7 +16,6 @@ const KNOWLEDGE_BASES: KnowledgeBase[] = [
   { id: "kb-default", name: "Nebras Knowledge Base", documentCount: 1 },
 ];
 
-type ActiveCitation = { messageId: string; index: number } | null;
 
 export default function App() {
   const [language, setLanguage] = useState<Language>("en");
@@ -34,7 +33,6 @@ export default function App() {
   const [documents, setDocuments] = useState<LibraryDocument[]>(initialDocuments);
   const [activeKnowledgeBase, setActiveKnowledgeBase] = useState(KNOWLEDGE_BASES[0].id);
   const [isGenerating, setIsGenerating] = useState(false);
-  const [activeCitation, setActiveCitation] = useState<ActiveCitation>(null);
   const sessionIdRef = useRef<string | null>(null);
   const stopRef = useRef(false);
 
@@ -68,14 +66,12 @@ export default function App() {
     setMessagesByConversation((prev) => ({ ...prev, [id]: [] }));
     setActiveConversationId(id);
     setView("chat");
-    setActiveCitation(null);
     sessionIdRef.current = null;
   }
 
   function handleSelectConversation(id: string) {
     setActiveConversationId(id);
     setView("chat");
-    setActiveCitation(null);
     // Demo: show an Arabic sample thread when the Arabic UI is active and no messages exist yet.
     setMessagesByConversation((prev) => {
       if (prev[id]) return prev;
@@ -229,9 +225,6 @@ export default function App() {
     setDocuments((prev) => prev.filter((d) => d.id !== id));
   }
 
-  function handleSelectCitation(messageId: string, index: number) {
-    setActiveCitation({ messageId, index });
-  }
 
   return (
     <div className="flex h-screen w-full overflow-hidden" style={{ backgroundColor: "var(--bg-canvas)" }}>
@@ -283,9 +276,6 @@ export default function App() {
           knowledgeBases={KNOWLEDGE_BASES}
           activeKnowledgeBase={activeKnowledgeBase}
           onKnowledgeBaseChange={setActiveKnowledgeBase}
-          activeCitation={activeCitation}
-          onSelectCitation={handleSelectCitation}
-          onCloseCitation={() => setActiveCitation(null)}
         />
       )}
 

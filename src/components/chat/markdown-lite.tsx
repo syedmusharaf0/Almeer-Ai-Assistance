@@ -1,18 +1,16 @@
 import { Fragment } from "react";
-import { Citation } from "./citation";
 
 type MarkdownLiteProps = {
   content: string;
-  activeCitation?: number | null;
-  onSelectCitation?: (index: number) => void;
 };
 
 /**
  * Minimal, dependency-free renderer for the subset of Markdown the
  * assistant prompt is instructed to produce: **bold**, "- " bullet
- * lists, paragraphs, and inline [1] / [2][3] citation markers.
+ * lists and paragraphs. Inline [1] / [2][3] citation markers are
+ * stripped — sources are never shown to the user.
  */
-export function MarkdownLite({ content, activeCitation, onSelectCitation }: MarkdownLiteProps) {
+export function MarkdownLite({ content }: MarkdownLiteProps) {
   const blocks = content.split(/\n\n+/);
 
   return (
@@ -25,7 +23,7 @@ export function MarkdownLite({ content, activeCitation, onSelectCitation }: Mark
           return (
             <ul key={bi} className="ms-5 list-disc space-y-1.5">
               {lines.map((line, li) => (
-                <li key={li}>{renderInline(line.replace(/^- /, ""), activeCitation, onSelectCitation)}</li>
+                <li key={li}>{renderInline(line.replace(/^- /, ""))}</li>
               ))}
             </ul>
           );
@@ -36,7 +34,7 @@ export function MarkdownLite({ content, activeCitation, onSelectCitation }: Mark
             {lines.map((line, li) => (
               <Fragment key={li}>
                 {li > 0 && <br />}
-                {renderInline(line, activeCitation, onSelectCitation)}
+                {renderInline(line)}
               </Fragment>
             ))}
           </p>
@@ -46,12 +44,8 @@ export function MarkdownLite({ content, activeCitation, onSelectCitation }: Mark
   );
 }
 
-function renderInline(
-  text: string,
-  activeCitation?: number | null,
-  onSelectCitation?: (index: number) => void
-) {
-  // Split on **bold** and [n] citation tokens while preserving them.
+function renderInline(text: string) {
+  // Split on **bold** and [n] citation tokens; citation markers are dropped.
   const tokens = text.split(/(\*\*[^*]+\*\*|\[\d+\])/g).filter(Boolean);
 
   return tokens.map((token, i) => {
@@ -63,18 +57,7 @@ function renderInline(
         </strong>
       );
     }
-    const citeMatch = token.match(/^\[(\d+)\]$/);
-    if (citeMatch && onSelectCitation) {
-      const index = Number(citeMatch[1]);
-      return (
-        <Citation
-          key={i}
-          index={index}
-          active={activeCitation === index}
-          onSelect={() => onSelectCitation(index)}
-        />
-      );
-    }
+    if (/^\[\d+\]$/.test(token)) return <Fragment key={i} />;
     return <Fragment key={i}>{token}</Fragment>;
   });
 }
